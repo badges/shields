@@ -1,11 +1,11 @@
 /**
- * Helpers for parsing badge content from a dash seperated single parameter.
+ * Helpers for parsing badge content from a dash separated single parameter.
  *
  * @module
  */
 
 /**
- * Split string on dashses, but escape dash if double.
+ * Split string on dashes, but escape dash if double.
  * Escape slash if double.
  *
  * @param {string} s - String to split.
@@ -14,7 +14,7 @@
 function splitDashSeparatedOptionalParams(s) {
   const parts = []
   let cur = ''
-  for (let i = 0; i < s.length; ) {
+  for (let i = 0; i < s.length;) {
     const ch = s[i]
     const next = s[i + 1]
     if (ch === '-' && next === '-') {
