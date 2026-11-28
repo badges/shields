@@ -16,7 +16,7 @@ export default class PypiVersion extends PypiBase {
     },
   }
 
-  static _cacheLength = 10800
+  static _cacheLength = 21600
 
   static defaultBadgeData = { label: 'pypi' }
 

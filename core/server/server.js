@@ -2,9 +2,9 @@
  * @module
  */
 
+import http from 'node:http'
 import path from 'path'
 import url, { fileURLToPath } from 'url'
-import { bootstrap } from 'global-agent'
 import cloudflareMiddleware from 'cloudflare-middleware'
 import Camp from '@shields_io/camp'
 import originalJoi from 'joi'
@@ -63,6 +63,7 @@ const origins = Joi.arrayFromString().items(Joi.string().origin())
 const defaultService = Joi.object({ authorizedOrigins: origins }).default({
   authorizedOrigins: [],
 })
+const openEndedServiceFamilies = new Set(['dynamic', 'endpoint'])
 
 const publicConfigSchema = Joi.object({
   bind: {
@@ -160,6 +161,7 @@ const publicConfigSchema = Joi.object({
     ),
   ),
   allowUnsecuredEndpointRequests: Joi.boolean().required(),
+  dynamicAndEndpointBadgesEnabled: Joi.boolean().required(),
   requireCloudflare: Joi.boolean().required(),
 }).required()
 
@@ -190,8 +192,10 @@ const privateConfigSchema = Joi.object({
   obs_user: Joi.string(),
   obs_pass: Joi.string(),
   opencollective_token: Joi.string(),
+  outagedeck_api_key: Joi.string(),
   pepy_key: Joi.string(),
   postgres_url: Joi.string().uri({ scheme: 'postgresql' }),
+  readthedocs_token: Joi.string(),
   reddit_client_id: Joi.string(),
   reddit_client_secret: Joi.string(),
   sentry_dsn: Joi.string(),
@@ -206,7 +210,7 @@ const privateConfigSchema = Joi.object({
   influx_username: Joi.string(),
   influx_password: Joi.string(),
   weblate_api_key: Joi.string(),
-  youtube_api_key: Joi.string(),
+  youtube_api_key: Joi.string(), // Deprecated, will be removed in an upcoming release.
 }).required()
 const privateMetricsInfluxConfigSchema = privateConfigSchema.append({
   influx_username: Joi.string().required(),
@@ -471,42 +475,45 @@ class Server {
     const { apiProvider: githubApiProvider } = this.githubConstellation
     const { apiProvider: librariesIoApiProvider } =
       this.librariesioConstellation
-    ;(await loadServiceClasses()).forEach(serviceClass =>
-      serviceClass.register(
-        {
-          camp,
-          handleRequest,
-          githubApiProvider,
-          librariesIoApiProvider,
-          metricInstance,
-        },
-        {
-          handleInternalErrors: config.public.handleInternalErrors,
-          cacheHeaders: config.public.cacheHeaders,
-          rasterUrl: config.public.rasterUrl,
-          private: config.private,
-          public: config.public,
-        },
-      ),
-    )
+    ;(await loadServiceClasses())
+      .filter(
+        ({ serviceFamily }) =>
+          config.public.dynamicAndEndpointBadgesEnabled ||
+          !openEndedServiceFamilies.has(serviceFamily),
+      )
+      .forEach(serviceClass =>
+        serviceClass.register(
+          {
+            camp,
+            handleRequest,
+            githubApiProvider,
+            librariesIoApiProvider,
+            metricInstance,
+          },
+          {
+            handleInternalErrors: config.public.handleInternalErrors,
+            cacheHeaders: config.public.cacheHeaders,
+            rasterUrl: config.public.rasterUrl,
+            private: config.private,
+            public: config.public,
+          },
+        ),
+      )
   }
 
   bootstrapAgent() {
-    /*
-    Bootstrap global agent.
-    This allows self-hosting users to configure a proxy with
-    HTTP_PROXY, HTTPS_PROXY, NO_PROXY variables
-    */
-    if (!('GLOBAL_AGENT_ENVIRONMENT_VARIABLE_NAMESPACE' in process.env)) {
-      process.env.GLOBAL_AGENT_ENVIRONMENT_VARIABLE_NAMESPACE = ''
-    }
-
-    const proxyPrefix = process.env.GLOBAL_AGENT_ENVIRONMENT_VARIABLE_NAMESPACE
-    const HTTP_PROXY = process.env[`${proxyPrefix}HTTP_PROXY`] || null
-    const HTTPS_PROXY = process.env[`${proxyPrefix}HTTPS_PROXY`] || null
+    // Preserve custom proxy-variable prefixes used by existing self-hosted setups.
+    const proxyPrefix =
+      process.env.GLOBAL_AGENT_ENVIRONMENT_VARIABLE_NAMESPACE ?? ''
+    const HTTP_PROXY = process.env[`${proxyPrefix}HTTP_PROXY`]
+    const HTTPS_PROXY = process.env[`${proxyPrefix}HTTPS_PROXY`] ?? HTTP_PROXY
 
     if (HTTP_PROXY || HTTPS_PROXY) {
-      bootstrap()
+      return http.setGlobalProxyFromEnv({
+        HTTP_PROXY,
+        HTTPS_PROXY,
+        NO_PROXY: process.env[`${proxyPrefix}NO_PROXY`],
+      })
     }
   }
 
@@ -532,6 +539,7 @@ class Server {
       port,
       hostname,
       secure,
+      spdy: false,
       staticMaxAge: 300,
       cert,
       key,

@@ -58,10 +58,11 @@ This repo hosts:
 [Make your own badges!][custom badges] (Quick example: `https://img.shields.io/badge/left-right-f39f37`)
 
 [custom badges]: https://img.shields.io/badges/static-badge
+[shields.io badges]: https://shields.io/badges
 
 ### Quickstart
 
-Browse a [complete list of badges][shields.io] and locate a particular badge by using the search bar or by browsing the categories. Click on the badge to fill in required data elements for that badge type (like your username or repo) and optionally customize (label, colors etc.). And it's ready for use!
+Browse a [complete list of badges][shields.io badges] and locate a particular badge by using the search bar or by browsing the categories. Click on the badge to fill in required data elements for that badge type (like your username or repo) and optionally customize (label, colors etc.). And it's ready for use!
 
 Use the button at the bottom to copy your badge url or snippet, which can then be added to places like your GitHub readme files or other web pages.
 
@@ -69,17 +70,10 @@ Use the button at the bottom to copy your badge url or snippet, which can then b
 
 Shields is a community project. We invite your participation through issues and pull requests! You can peruse the [contributing guidelines][contributing].
 
-When adding or changing a service [please add tests][service-tests].
-
-This project has quite a backlog of suggestions! If you're new to the project, maybe you'd like to open a pull request to address one of them.
-
-You can read a [tutorial on how to add a badge][tutorial].
-
-[![GitHub issues by-label](https://img.shields.io/github/issues/badges/shields/good%20first%20issue)](https://github.com/badges/shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+This project has quite a backlog of suggestions! If you're new to the project, maybe you'd like to open a pull request to address one of them. Before adding a new badge, please read our [tutorial][tutorial].
 
 If you intend on reporting or contributing a fix related to security vulnerabilities, please first refer to our [security policy][security].
 
-[service-tests]: https://github.com/badges/shields/blob/master/doc/service-tests.md
 [tutorial]: https://github.com/badges/shields/blob/master/doc/TUTORIAL.md
 [contributing]: https://github.com/badges/shields/blob/master/CONTRIBUTING.md
 [security]: https://github.com/badges/shields/blob/master/SECURITY.md
@@ -88,7 +82,7 @@ If you intend on reporting or contributing a fix related to security vulnerabili
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/badges/shields?quickstart=1)
 
-1. Install Node 22. You can use the [package manager][] of your choice.
+1. Install Node 24. You can use the [package manager][] of your choice.
 2. Clone this repository.
 3. Run `npm ci` to install the dependencies.
 4. Run `npm start` to start the badge server and the frontend dev server.
@@ -152,7 +146,6 @@ You can read more about [the project's inception][thread], [the motivation of th
 
 Maintainers:
 
-- [calebcartwright](https://github.com/calebcartwright)
 - [jNullj](https://github.com/jnullj)
 - [LitoMore](https://github.com/LitoMore)
 - [paulmelnikow](https://github.com/paulmelnikow)
@@ -160,6 +153,7 @@ Maintainers:
 
 Alumni:
 
+- [calebcartwright](https://github.com/calebcartwright)
 - [chris48s](https://github.com/chris48s)
 - [Daniel15](https://github.com/Daniel15)
 - [espadrine](https://github.com/espadrine)
