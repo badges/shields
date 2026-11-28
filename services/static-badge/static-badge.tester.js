@@ -31,7 +31,7 @@ t.create('Not a valid color')
   })
 
 t.create('Missing message')
-  .get('/badge/label-%20-blue.json')
+  .get('/badge/label--blue.json')
   .expectBadge({ label: 'label', message: '', color: 'blue' })
 
 t.create('Missing label')
