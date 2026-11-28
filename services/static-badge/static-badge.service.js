@@ -59,6 +59,9 @@ Examples of additional options:
 <i>Hex, rgb, rgba, hsl, hsla and css named colors may be used. <b>Note:</b> Some named colors may differ from CSS color values. For a list of named colors, see the <a href="https://github.com/badges/shields/tree/master/badge-maker#colors" target="_blank">badge-maker readme</a>.</i>
 `
 
+const badgeContentFallbackRegex =
+  /^((?:[^-]|--)*?)-?((?:[^-]|--)*)-((?:[^-.]|--)+)$/
+
 export default class StaticBadge extends BaseStaticService {
   static category = 'static'
   static route = {
@@ -101,11 +104,21 @@ export default class StaticBadge extends BaseStaticService {
           color,
         }
       }
-      default:
-        throw new InvalidParameter({
-          prettyMessage:
-            'badgeContent must have either 2 or 3 dash-separated parts',
-        })
+      default: {
+        const match = badgeContentFallbackRegex.exec(badgeContent)
+        if (match) {
+          const [, label, message, color] = match
+          return {
+            label: escapeFormat(label),
+            message: escapeFormat(message),
+            color,
+          }
+        } else {
+          throw new InvalidParameter({
+            prettyMessage: 'invalid badge content',
+          })
+        }
+      }
     }
   }
 }
