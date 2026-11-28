@@ -91,34 +91,26 @@ export default class StaticBadge extends BaseStaticService {
 
   handle({ badgeContent }) {
     const parts = splitDashSeparatedOptionalParams(badgeContent)
-    switch (parts.length) {
-      case 2: {
-        const [message, color] = parts
-        return { label: '', message: escapeFormat(message), color }
+    if (parts.length === 3) {
+      const [label, message, color] = parts
+      return {
+        label: escapeFormat(label),
+        message: escapeFormat(message),
+        color,
       }
-      case 3: {
-        const [label, message, color] = parts
-        return {
-          label: escapeFormat(label),
-          message: escapeFormat(message),
-          color,
-        }
+    }
+    const match = badgeContentFallbackRegex.exec(badgeContent)
+    if (match) {
+      const [, label, message, color] = match
+      return {
+        label: escapeFormat(label),
+        message: escapeFormat(message),
+        color,
       }
-      default: {
-        const match = badgeContentFallbackRegex.exec(badgeContent)
-        if (match) {
-          const [, label, message, color] = match
-          return {
-            label: escapeFormat(label),
-            message: escapeFormat(message),
-            color,
-          }
-        } else {
-          throw new InvalidParameter({
-            prettyMessage: 'invalid badge content',
-          })
-        }
-      }
+    } else {
+      throw new InvalidParameter({
+        prettyMessage: 'invalid badge content',
+      })
     }
   }
 }
