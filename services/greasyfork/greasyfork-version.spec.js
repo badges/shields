@@ -7,6 +7,7 @@ describe('GreasyForkVersion upstream lookup', function () {
   cleanUpNockAfterEach()
 
   const path = '/scripts/123.json'
+  const accept = 'application/json'
   const params = { scriptId: '123' }
   const response = {
     daily_installs: 1,
@@ -18,10 +19,11 @@ describe('GreasyForkVersion upstream lookup', function () {
     license: 'MIT',
   }
 
-  it('renders a version from Greasy Fork', async function () {
+  it('requests JSON directly from the Greasy Fork API', async function () {
     nock.disableNetConnect()
-    const primary = nock('https://greasyfork.org')
+    const primary = nock('https://api.greasyfork.org')
       .get(path)
+      .matchHeader('accept', accept)
       .reply(200, response)
 
     expect(
@@ -32,9 +34,10 @@ describe('GreasyForkVersion upstream lookup', function () {
 
   it('tries Sleazy Fork after a Greasy Fork 404', async function () {
     nock.disableNetConnect()
-    const primary = nock('https://greasyfork.org').get(path).reply(404)
-    const fallback = nock('https://sleazyfork.org')
+    const primary = nock('https://api.greasyfork.org').get(path).reply(404)
+    const fallback = nock('https://api.sleazyfork.org')
       .get(path)
+      .matchHeader('accept', accept)
       .reply(200, response)
 
     expect(
@@ -46,8 +49,8 @@ describe('GreasyForkVersion upstream lookup', function () {
 
   it('renders not found when neither upstream has the script', async function () {
     nock.disableNetConnect()
-    const primary = nock('https://greasyfork.org').get(path).reply(404)
-    const fallback = nock('https://sleazyfork.org').get(path).reply(404)
+    const primary = nock('https://api.greasyfork.org').get(path).reply(404)
+    const fallback = nock('https://api.sleazyfork.org').get(path).reply(404)
 
     expect(
       await GreasyForkVersion.invoke(defaultContext, {}, params),
