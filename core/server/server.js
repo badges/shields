@@ -172,6 +172,7 @@ const privateConfigSchema = Joi.object({
   dockerhub_username: Joi.string(),
   dockerhub_pat: Joi.string(),
   drone_token: Joi.string(),
+  ecosystems_contact_email: Joi.string().email({ tlds: { allow: false } }),
   gh_client_id: Joi.string(),
   gh_client_secret: Joi.string(),
   gh_token: Joi.string(),
