@@ -415,7 +415,7 @@ describe('The server', function () {
         'badge/endpoint.json?url=https%3A%2F%2Fexample.test%2Fendpoint',
       ]
       const openEndedResponses = await Promise.all(
-        openEndedPaths.map(path => got(`${server.baseUrl}${path}`)),
+        openEndedPaths.map(path => request(`${server.baseUrl}${path}`)),
       )
 
       openEndedResponses.forEach(({ body }) =>
@@ -426,7 +426,7 @@ describe('The server', function () {
       )
       expect(upstream.isDone()).to.equal(false)
 
-      const { body } = await got(`${server.baseUrl}badge/foo-bar-blue.json`)
+      const { body } = await request(`${server.baseUrl}badge/foo-bar-blue.json`)
       expectJsonBadge(body, { label: 'foo', message: 'bar' })
     })
 
@@ -446,13 +446,13 @@ describe('The server', function () {
 
       const [dynamicResponse, endpointResponse, retiredEndpointResponse] =
         await Promise.all([
-          got(
+          request(
             `${server.baseUrl}badge/dynamic/json.json?url=https%3A%2F%2Fexample.test%2Fdynamic&query=%24.secret`,
           ),
-          got(
+          request(
             `${server.baseUrl}endpoint.json?url=https%3A%2F%2Fexample.test%2Fendpoint`,
           ),
-          got(`${server.baseUrl}badge/endpoint.json`),
+          request(`${server.baseUrl}badge/endpoint.json`),
         ])
 
       expect(
@@ -467,7 +467,7 @@ describe('The server', function () {
 
       const remainingDynamicResponses = await Promise.all(
         ['regex', 'toml', 'xml', 'yaml'].map(format =>
-          got(`${server.baseUrl}badge/dynamic/${format}.json`),
+          request(`${server.baseUrl}badge/dynamic/${format}.json`),
         ),
       )
       remainingDynamicResponses.forEach(({ body }) => {
