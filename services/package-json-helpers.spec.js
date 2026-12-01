@@ -19,6 +19,13 @@ describe('Package json helpers', function () {
     }).expectError('Invalid Parameter')
 
     given({
+      wantedDependency: 'constructor',
+      dependencies: {},
+      devDependencies: {},
+      peerDependencies: {},
+    }).expectError('Invalid Parameter')
+
+    given({
       kind: 'dev',
       wantedDependency: 'left-pad',
       dependencies: {},
