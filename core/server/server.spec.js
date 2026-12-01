@@ -405,16 +405,27 @@ describe('The server', function () {
             `badge/dynamic/${format}.json?url=https%3A%2F%2Fexample.test%2Fdynamic&query=%24.secret`,
         ),
         'endpoint.json?url=https%3A%2F%2Fexample.test%2Fendpoint',
+      ]
+      const reroutedEndpointPaths = [
         'badge/endpoint.json?url=https%3A%2F%2Fexample.test%2Fendpoint',
       ]
       const openEndedResponses = await Promise.all(
         openEndedPaths.map(path => got(`${server.baseUrl}${path}`)),
+      )
+      const reroutedEndpointResponses = await Promise.all(
+        reroutedEndpointPaths.map(path => got(`${server.baseUrl}${path}`)),
       )
 
       openEndedResponses.forEach(({ body }) =>
         expectJsonBadge(body, {
           label: '404',
           message: 'badge not found',
+        }),
+      )
+      reroutedEndpointResponses.forEach(({ body }) =>
+        expectJsonBadge(body, {
+          label: 'static',
+          message: 'invalid badge content',
         }),
       )
       expect(upstream.isDone()).to.equal(false)
