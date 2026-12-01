@@ -481,6 +481,25 @@ class Server {
           config.public.dynamicAndEndpointBadgesEnabled ||
           !openEndedServiceFamilies.has(serviceFamily),
       )
+      .sort((a, b) => {
+        // Sort by number of static parts first, then lexicographically
+        // Added due to avoid conflict between routes that are subsets of each other.
+        // this change is added to keep backward compatibility with existing routes
+        // after path-to-regexp dropped for some routes and as a step towards express.js
+        const aFull = `${a.route?.base || ''}/${a.route?.pattern || ''}`
+        const bFull = `${b.route?.base || ''}/${b.route?.pattern || ''}`
+        // Count static parts (segments without colons)
+        const aStaticParts = aFull
+          .split('/')
+          .filter(p => p && !p.includes(':')).length
+        const bStaticParts = bFull
+          .split('/')
+          .filter(p => p && !p.includes(':')).length
+        if (aStaticParts !== bStaticParts) {
+          return bStaticParts - aStaticParts
+        }
+        return aFull.localeCompare(bFull)
+      })
       .forEach(serviceClass =>
         serviceClass.register(
           {
