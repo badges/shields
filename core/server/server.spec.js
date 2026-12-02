@@ -7,7 +7,7 @@ import config from 'config'
 import nock from 'nock'
 import sinon from 'sinon'
 import got from '../got-test-client.js'
-import Server from './server.js'
+import Server, { sortServicesByRoute } from './server.js'
 import { createTestServer } from './in-process-server-test-helpers.js'
 
 describe('The server', function () {
@@ -405,16 +405,27 @@ describe('The server', function () {
             `badge/dynamic/${format}.json?url=https%3A%2F%2Fexample.test%2Fdynamic&query=%24.secret`,
         ),
         'endpoint.json?url=https%3A%2F%2Fexample.test%2Fendpoint',
+      ]
+      const reroutedEndpointPaths = [
         'badge/endpoint.json?url=https%3A%2F%2Fexample.test%2Fendpoint',
       ]
       const openEndedResponses = await Promise.all(
         openEndedPaths.map(path => got(`${server.baseUrl}${path}`)),
+      )
+      const reroutedEndpointResponses = await Promise.all(
+        reroutedEndpointPaths.map(path => got(`${server.baseUrl}${path}`)),
       )
 
       openEndedResponses.forEach(({ body }) =>
         expectJsonBadge(body, {
           label: '404',
           message: 'badge not found',
+        }),
+      )
+      reroutedEndpointResponses.forEach(({ body }) =>
+        expectJsonBadge(body, {
+          label: 'static',
+          message: 'invalid badge content',
         }),
       )
       expect(upstream.isDone()).to.equal(false)
@@ -697,5 +708,65 @@ describe('The server', function () {
         `pending mocks: ${scope.pendingMocks()}`,
       )
     })
+  })
+})
+
+describe('Route sorting logic', function () {
+  it('should sort routes with more static parts first', function () {
+    const routes = [
+      { name: 'static', route: { base: '', pattern: '/badge/:content' } },
+      { name: 'dynamic', route: { base: '/badge/dynamic/xml', pattern: '' } },
+    ]
+    const sorted = routes.sort(sortServicesByRoute)
+    expect(sorted[0].name).to.equal('dynamic')
+    expect(sorted[1].name).to.equal('static')
+  })
+
+  it('should sort lexicographically when static part count is equal', function () {
+    const routes = [
+      { name: 'zebra', route: { base: '/api', pattern: 'zebra/:id' } },
+      { name: 'apple', route: { base: '/api', pattern: 'apple/:id' } },
+    ]
+    const sorted = routes.sort(sortServicesByRoute)
+    expect(sorted[0].name).to.equal('apple')
+    expect(sorted[1].name).to.equal('zebra')
+  })
+
+  it('should handle routes with empty base and pattern', function () {
+    const routes = [
+      { name: 'empty', route: { base: '', pattern: '' } },
+      { name: 'full', route: { base: '/api', pattern: 'full/path' } },
+    ]
+    const sorted = routes.sort(sortServicesByRoute)
+    expect(sorted[0].name).to.equal('full')
+    expect(sorted[1].name).to.equal('empty')
+  })
+
+  it('should prioritize more static parts over lexicographic order', function () {
+    const routes = [
+      { name: 'apple', route: { base: '/a', pattern: 'a/:id' } },
+      { name: 'zebra', route: { base: '/z', pattern: 'z/z/z' } },
+    ]
+    const sorted = routes.sort(sortServicesByRoute)
+    expect(sorted[0].name).to.equal('zebra')
+    expect(sorted[1].name).to.equal('apple')
+  })
+
+  it('should handle complex route patterns with colons', function () {
+    const routes = [
+      {
+        name: 'multi-param',
+        route: { base: '/fun', pattern: ':user/:repo/status' },
+      },
+      { name: 'single-param', route: { base: '/fun', pattern: ':param' } },
+      {
+        name: 'no-param',
+        route: { base: '/fun', pattern: 'static/full/path' },
+      },
+    ]
+    const sorted = routes.sort(sortServicesByRoute)
+    expect(sorted[0].name).to.equal('no-param')
+    expect(sorted[1].name).to.equal('multi-param')
+    expect(sorted[2].name).to.equal('single-param')
   })
 })
