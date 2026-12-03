@@ -11,8 +11,7 @@ async function sendRequest(gotWrapper, url, options = {}, systemErrors = {}) {
   const gotOptions = Object.assign({}, options)
   gotOptions.throwHttpErrors = false
   gotOptions.retry = { limit: 0 }
-  gotOptions.headers = gotOptions.headers || {}
-  gotOptions.headers['User-Agent'] = userAgent
+  gotOptions.headers = { 'User-Agent': userAgent, ...gotOptions.headers }
   try {
     const resp = await gotWrapper(url, gotOptions)
     return { res: resp, buffer: resp.body }

@@ -1,72 +1,85 @@
 import { expect } from 'chai'
-import { test, given } from 'sazerac'
 import nock from 'nock'
 import { cleanUpNockAfterEach, defaultContext } from '../test-helpers.js'
 import { InvalidResponse } from '../index.js'
-import LibrariesIoApiProvider from '../librariesio/librariesio-api-provider.js'
+import BowerLicense from './bower-license.service.js'
 import BowerVersion from './bower-version.service.js'
 
-describe('BowerVersion', function () {
-  test(BowerVersion.transform, () => {
-    given({
-      latest_release_number: '2.0.0-beta',
-      latest_stable_release_number: '1.8.3',
-    }).expect('2.0.0-beta')
+const packagesPath = '/api/v1/registries/bower.io/packages'
+const packageName = 'bootstrap'
+const response = {
+  latest_release_number: '2.0.0-beta',
+  normalized_licenses: ['MIT'],
+}
+
+describe('Bower services', function () {
+  cleanUpNockAfterEach()
+
+  it('uses the version supplied by the provider, even if it is a prerelease', function () {
+    expect(BowerVersion.transform(response)).to.equal('2.0.0-beta')
   })
 
-  it('throws `no releases` InvalidResponse if no stable version', function () {
-    expect(() => BowerVersion.transform({}))
+  it('throws a no releases error when the provider returns no release', function () {
+    expect(() => BowerVersion.transform({ latest_release_number: null }))
       .to.throw(InvalidResponse)
       .with.property('prettyMessage', 'no releases')
   })
 
-  context('auth', function () {
-    cleanUpNockAfterEach()
-    const fakeApiKey = 'fakeness'
-    const response = {
-      normalized_licenses: [],
-      latest_release_number: '2.0.0-beta',
-      latest_stable_release_number: '1.8.3',
-    }
-    const config = {
-      private: {
-        librariesio_tokens: fakeApiKey,
-      },
-    }
-    const librariesIoApiProvider = new LibrariesIoApiProvider({
-      baseUrl: 'https://libraries.io/api',
-      tokens: [fakeApiKey],
-    })
+  it('sends the configured contact in the User-Agent and accepts the legacy query', async function () {
+    const email = 'operator@example.com'
+    const scope = nock('https://packages.ecosyste.ms')
+      .matchHeader('User-Agent', agent => agent.endsWith(`(mailto:${email})`))
+      .matchHeader('Accept', 'application/json')
+      .get(`${packagesPath}/${packageName}`)
+      .reply(200, response)
 
-    it('sends the auth information as configured', async function () {
-      const scope = nock('https://libraries.io/api')
-        // This ensures that the expected credentials are actually being sent with the HTTP request.
-        // Without this the request wouldn't match and the test would fail.
-        .get(`/bower/bootstrap?api_key=${fakeApiKey}`)
-        .reply(200, response)
+    expect(
+      await BowerVersion.invoke(
+        defaultContext,
+        { private: { ecosystems_contact_email: email } },
+        { packageName },
+        { include_prereleases: '' },
+      ),
+    ).to.have.property('message', 'v2.0.0-beta')
 
-      expect(
-        await BowerVersion.invoke(
-          {
-            ...defaultContext,
-            librariesIoApiProvider,
-          },
-          config,
-          {
-            platform: 'bower',
-            packageName: 'bootstrap',
-          },
-          {
-            include_prereleases: '',
-          },
-        ),
-      ).to.deep.equal({
-        message: 'v2.0.0-beta',
-        color: 'orange',
-        label: undefined,
-      })
+    scope.done()
+  })
 
-      scope.done()
-    })
+  it('renders the license without a contact configured', async function () {
+    const scope = nock('https://packages.ecosyste.ms')
+      .matchHeader('User-Agent', agent => !agent.includes('mailto:'))
+      .get(`${packagesPath}/${packageName}`)
+      .reply(200, response)
+
+    expect(
+      await BowerLicense.invoke(defaultContext, {}, { packageName }),
+    ).to.have.property('message', 'MIT')
+
+    scope.done()
+  })
+
+  it('keeps the missing license message for an empty list', async function () {
+    const scope = nock('https://packages.ecosyste.ms')
+      .get(`${packagesPath}/${packageName}`)
+      .reply(200, { ...response, normalized_licenses: [] })
+
+    expect(
+      await BowerLicense.invoke(defaultContext, {}, { packageName }),
+    ).to.have.property('message', 'missing')
+
+    scope.done()
+  })
+
+  it('keeps the package not found message', async function () {
+    const packageName = 'not-a-package'
+    const scope = nock('https://packages.ecosyste.ms')
+      .get(`${packagesPath}/${packageName}`)
+      .reply(404)
+
+    expect(
+      await BowerVersion.invoke(defaultContext, {}, { packageName }),
+    ).to.have.property('message', 'package not found')
+
+    scope.done()
   })
 })
