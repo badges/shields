@@ -19,13 +19,13 @@ export default class BaseGreasyForkService extends BaseJsonService {
     try {
       return await this._requestJson({
         schema,
-        url: `https://greasyfork.org/scripts/${scriptId}.json`,
+        url: `https://api.greasyfork.org/scripts/${scriptId}.json`,
       })
     } catch (e) {
       if (!(e instanceof NotFound)) throw e
       return this._requestJson({
         schema,
-        url: `https://sleazyfork.org/scripts/${scriptId}.json`,
+        url: `https://api.sleazyfork.org/scripts/${scriptId}.json`,
       })
     }
   }
