@@ -50,6 +50,7 @@ export default superclass =>
         const { message } = e
         if (
           message.includes('prevented in JSONPath expression') ||
+          e instanceof SyntaxError ||
           e instanceof TypeError
         ) {
           throw new InvalidParameter({
