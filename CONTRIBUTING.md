@@ -5,17 +5,14 @@ Shields is a community project. We invite your participation through financial c
 ## Ways you can help
 
 ### Financial contributions
-
 We welcome financial contributions in full transparency on our [open collective](https://opencollective.com/shields).
 
 ### Contributing code
-
 This project has quite a backlog of suggestions! If you're new to the project, maybe you'd like to open a pull request to address one of them:
 
 [![GitHub issues by-label](https://img.shields.io/github/issues/badges/shields/good%20first%20issue.svg)](https://github.com/badges/shields/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 ### Contributing documentation
-
 You can help by improving the project's usage and developer instructions.
 
 Tutorials are in [/doc](https://github.com/badges/shields/tree/master/doc):
@@ -29,7 +26,6 @@ API documentation is at [contributing.shields.io](https://contributing.shields.i
 - Adding a JSDoc comment to some existing code is a great first contribution and a good way to familiarize yourself with the codebase
 
 ### Helping others
-
 You can help with code review, which reduces bugs, and over time has a wonderful side effect of making the code more readable and therefore more approachable. It's also a great way to teach and learn. Feel free to jump in! Be welcoming, appreciative, and helpful. You can perform first reviews of simple changes, like badge additions. These are usually tagged with [service badge][service badge pr tag].
 
 Please review [these impeccable guidelines][code review guidelines].
@@ -46,7 +42,6 @@ Feel free to reach out to one of the [maintainers][] if you need help getting st
 [maintainers]: https://github.com/badges/shields#project-leaders
 
 ### Suggesting improvements
-
 There are _a lot_ of suggestions on file. You can help by weighing in on these suggestions, which helps convey community need to other contributors who might pick them up.
 
 There is no need to post a new comment. Just add a :thumbsup: or :heart: to the top post.
@@ -56,20 +51,17 @@ If you have a suggestion of your own, [search the open issues][issues]. If you d
 [open an issue]: https://github.com/badges/shields/issues/new/choose
 
 ### Requesting new logos
-
-We consume logos via [the SimpleIcons project][simple-icons github], and encourage you to contribute logos there. Please review their [guidance][simple-icons contributing] before doing so.
+We consume logos via [the SimpleIcons project][simple-icons github], and encourage you to contribute logos there. Please review [their guidance][simple-icons contributing] before doing so.
 
 [simple-icons github]: https://github.com/simple-icons/simple-icons
 [simple-icons contributing]: https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md
 
 ### Spreading the word
-
 Feel free to star the repository. This will help increase the visibility of the project, therefore attracting more users and contributors to Shields!
 
 We're also asking for [donations](https://opencollective.com/shields) from developers who use and love Shields, please spread the word!
 
 ## Getting help
-
 There are three places to get help:
 
 1. If you're new to the project, a good place to start is the [tutorial][].
@@ -87,6 +79,8 @@ There are three places to get help:
 - Badges should not obtain data by scraping web pages - these are likely to break frequently. Whereas API publishers are incentivised to maintain a stable platform for their users, authors of web pages have no such incentive.
 - Badges may require users to specify a token in the badge URL as long it is scoped only to fetching information and doesn't expose any sensitive information. Generating a token with the correct scope must be clearly documented.
 
+- For guidance on choosing badge colours, see [badge colour guidelines](doc/badge-colour-guidelines.md).
+
 ## Badge URLs
 
 - The format of new badges should be of the form `/SERVICE/NOUN/PARAMETERS`.
@@ -95,7 +89,6 @@ There are three places to get help:
 ## Coding guidelines
 
 ### Prettier
-
 This project formats its source code using Prettier. The most enjoyable way to use Prettier is to let it format code for you when you save. You can [integrate it into your editor][integrate prettier].
 
 Whether you integrate it into your editor or not, a pre-commit hook will run Prettier before a commit by default.
@@ -103,11 +96,9 @@ Whether you integrate it into your editor or not, a pre-commit hook will run Pre
 [integrate prettier]: https://prettier.io/docs/en/editors.html
 
 ### Coding style
-
 This project uses lower camelCase for variable names and function names and client facing parameters. We use PascalCase for class names and service names.
 
 ### Tests
-
 When adding or changing a service [please write tests][service-tests], and ensure the [title of your Pull Requests follows the required conventions](#running-service-tests-in-pull-requests) to ensure your tests are executed. When changing other code, please add unit tests.
 
 The integration tests are not run by default. For most contributions it is OK to skip these unless you're working directly on the code for storing the GitHub token pool in postgres.
@@ -127,24 +118,21 @@ To run the integration tests:
 [service-tests]: https://github.com/badges/shields/blob/master/doc/service-tests.md
 
 ### Code organization
-
 There is a [High-level code walkthrough](doc/code-walkthrough.md) describing the layout of the project.
 
 ## Pull Requests
-
 All code changes are incorporated via pull requests, and pull requests are always squashed into a single commit on merging. Therefore there's no requirement to squash commits within your PR, but feel free to squash or restructure the commits on your PR branch if you think it will be helpful. PRs with well structured commits are always easier to review!
 
 Because all changes are pulled into the main branch via squash merges from PRs, we do **not** support overwriting any aspects of the git history once it hits our main branch. Notably this means we do not support amending commit messages, nor adjusting commit author information once merged.
 
 Accordingly, it is the responsibility of contributors to review this type of information and adjust as needed before marking PRs as ready for review and merging.
 
-You can review and modify your local [git configuration][git-config] via `git config`, and also find more information about amending your commit messages [here][amending-commits].
+You can review and modify your local [git configuration][git-config] via `git config`, and also find more information about amending commit messages [here][amending-commits].
 
 [git-config]: https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration
 [amending-commits]: https://docs.github.com/en/github/committing-changes-to-your-project/changing-a-commit-message#rewriting-the-most-recent-commit-message
 
 ### Running service tests in pull requests
-
 The affected service names must be included in square brackets in the pull request title so that the CI engine will run those service tests. When a pull request affects multiple services, they should be separated with spaces. The test runner is case-insensitive, so they should be capitalized for readability.
 
 For example:
@@ -155,6 +143,6 @@ For example:
 
 Note that many services are part of a "family" of related services. Depending on the changes in your PR you may need to run the tests for just a single service, or for _all_ the services within a family.
 
-For example, a PR title of **[GitHubForks] Foo** will only run the service tests specifically for the GitHub Forks badge, whereas a title of **[GitHub] Foo** will run the service tests for all of the GitHub badges.
+For example, a PR title of **[GitHubForks] Foo** will only run the tests specifically for the GitHub Forks badge, whereas a title of **[GitHub] Foo** will run the tests for all of the GitHub badges.
 
-In the rare case when it's necessary to see the output of a full service-test run in a PR (all 2,000+ tests), include `[*****]` in the title. Unless all the tests pass, the build will fail, so likely it will be necessary to remove it and re-run the tests before merging.
+In the rare case when it's necessary to see the output of a full service-test run (all 2,000+ tests), include `[*****]` in the title. Unless all tests pass, the build will fail, so likely it will be necessary to remove it and re-run the tests before merging.
