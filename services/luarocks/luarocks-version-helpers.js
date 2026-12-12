@@ -77,11 +77,36 @@ function parseVersion(versionString) {
   return versionList
 }
 
-function latestVersion(versions) {
-  return versions
-    .map(omitv)
-    .sort((a, b) => compareVersionLists(parseVersion(a), parseVersion(b)))
-    .pop()
+// Split a version string into the package version and the rockspec
+// revision (the number after the last dash), like luarocks does.
+// A version string without a revision is treated as revision 0.
+function splitRevision(versionString) {
+  const match = /^(.*)-(\d+)$/.exec(versionString)
+  if (match) {
+    return [match[1], parseInt(match[2])]
+  }
+  return [versionString, 0]
 }
 
-export { parseVersion, compareVersionLists, latestVersion }
+// Compare two version strings the way luarocks does: by the package version
+// first, and by the rockspec revision only when the package versions are
+// equal, so '1.0.1-1' > '1.0-2'.
+// Return a negative value if v1 < v2,
+// zero if v1 = v2,
+// a positive value otherwise.
+function compareVersions(v1, v2) {
+  const [packageVersion1, revision1] = splitRevision(v1)
+  const [packageVersion2, revision2] = splitRevision(v2)
+  return (
+    compareVersionLists(
+      parseVersion(packageVersion1),
+      parseVersion(packageVersion2),
+    ) || revision1 - revision2
+  )
+}
+
+function latestVersion(versions) {
+  return versions.map(omitv).sort(compareVersions).pop()
+}
+
+export { parseVersion, compareVersionLists, compareVersions, latestVersion }
