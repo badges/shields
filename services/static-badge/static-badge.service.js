@@ -1,5 +1,7 @@
 import { escapeFormat } from '../../core/badge-urls/path-helpers.js'
+import { InvalidParameter } from '../../core/base-service/errors.js'
 import { BaseStaticService } from '../index.js'
+import { splitDashSeparatedOptionalParams } from '../dash-badge-content-helpers.js'
 
 const description = `
 The static badge accepts a single required path parameter which encodes either:
@@ -57,12 +59,14 @@ Examples of additional options:
 <i>Hex, rgb, rgba, hsl, hsla and css named colors may be used. <b>Note:</b> Some named colors may differ from CSS color values. For a list of named colors, see the <a href="https://github.com/badges/shields/tree/master/badge-maker#colors" target="_blank">badge-maker readme</a>.</i>
 `
 
+const badgeContentFallbackRegex =
+  /^((?:[^-]|--)*?)-?((?:[^-]|--)*)-((?:[^-.]|--)+)$/
+
 export default class StaticBadge extends BaseStaticService {
   static category = 'static'
   static route = {
     base: '',
-    format: '(?::|badge/)((?:[^-]|--)*?)-?((?:[^-]|--)*)-((?:[^-.]|--)+)',
-    capture: ['label', 'message', 'color'],
+    pattern: 'badge/:badgeContent',
   }
 
   static openApi = {
@@ -85,7 +89,28 @@ export default class StaticBadge extends BaseStaticService {
     },
   }
 
-  handle({ label, message, color }) {
-    return { label: escapeFormat(label), message: escapeFormat(message), color }
+  handle({ badgeContent }) {
+    const parts = splitDashSeparatedOptionalParams(badgeContent)
+    if (parts.length === 3) {
+      const [label, message, color] = parts
+      return {
+        label: escapeFormat(label),
+        message: escapeFormat(message),
+        color,
+      }
+    }
+    const match = badgeContentFallbackRegex.exec(badgeContent)
+    if (match) {
+      const [, label, message, color] = match
+      return {
+        label: escapeFormat(label),
+        message: escapeFormat(message),
+        color,
+      }
+    } else {
+      throw new InvalidParameter({
+        prettyMessage: 'invalid badge content',
+      })
+    }
   }
 }
