@@ -23,10 +23,6 @@ class ChromeWebStoreUsers extends BaseChromeWebStoreService {
 
   static defaultBadgeData = { label: 'users' }
 
-  static transform(users) {
-    return String(users.replaceAll(',', ''))
-  }
-
   async handle({ storeId }) {
     const chromeWebStore = await this.fetch({ storeId })
     const downloads = chromeWebStore.users()
@@ -34,7 +30,7 @@ class ChromeWebStoreUsers extends BaseChromeWebStoreService {
       throw new NotFound({ prettyMessage: 'not found' })
     }
     return renderDownloadsBadge({
-      downloads: this.constructor.transform(downloads),
+      downloads,
     })
   }
 }
