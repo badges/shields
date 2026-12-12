@@ -217,6 +217,25 @@ METRICS_PROMETHEUS_ENABLED=true METRICS_PROMETHEUS_ENDPOINT_ENABLED=true npm sta
 
 Metrics are available at `/metrics` resource.
 
+### Pushing metrics to InfluxDB
+
+You can also push the collected metrics to an InfluxDB-compatible endpoint. Set `METRICS_PROMETHEUS_ENABLED=true` for either scraping or pushing. The separate `METRICS_PROMETHEUS_ENDPOINT_ENABLED` variable only controls the `/metrics` endpoint, so it can remain `false` when you only push metrics.
+
+When `METRICS_INFLUX_ENABLED=true`, you must also configure the destination and authentication:
+
+```bash
+export METRICS_PROMETHEUS_ENABLED=true
+export METRICS_INFLUX_ENABLED=true
+export METRICS_INFLUX_URL=https://metrics.example.com/telegraf
+export METRICS_INFLUX_INSTANCE_ID_FROM=hostname
+export METRICS_INFLUX_ENV_LABEL=production
+export INFLUX_USERNAME=username
+export INFLUX_PASSWORD=password
+npm start
+```
+
+`METRICS_INFLUX_INSTANCE_ID_FROM` can be `hostname`, `random`, or `env-var`. With `env-var`, set `METRICS_INFLUX_INSTANCE_ID_ENV_VAR_NAME` to the name of the environment variable containing the instance ID. The push interval and request timeout default to 15 seconds and 1000 milliseconds, and can be changed with `METRICS_INFLUX_INTERVAL_SECONDS` and `METRICS_INFLUX_TIMEOUT_MILLISECONDS`.
+
 ## Cloudflare
 
 Shields.io uses Cloudflare as a downstream CDN. If your installation does the same, you can configure your server to only accept requests coming from Cloudflare's IPs. Set `public.requireCloudflare: true`.
