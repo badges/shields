@@ -103,7 +103,7 @@ export default class W3cValidation extends BaseJsonService {
 
   async fetch(targetUrl, preset, parser) {
     return this._requestJson({
-      url: 'https://validator.nu/',
+      url: 'https://validator.w3.org/nu/',
       schema,
       options: {
         searchParams: {
