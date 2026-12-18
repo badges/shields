@@ -58,6 +58,13 @@ const expandedSample = [
 
 describe('BasePackagistService', () => {
   describe('expandPackageVersions', () => {
+    it('should return an empty array when the package is missing', () => {
+      assert.deepStrictEqual(
+        BasePackagistService.expandPackageVersions({ packages: {} }, 'foo/bar'),
+        [],
+      )
+    })
+
     const expanded = BasePackagistService.expandPackageVersions(
       {
         packages: {

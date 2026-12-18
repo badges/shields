@@ -81,7 +81,7 @@ export default class NpmVersion extends NpmBase {
       httpErrors: { 404: 'package not found' },
     })
 
-    if (tag && !(tag in packageData)) {
+    if (tag && !Object.hasOwn(packageData, tag)) {
       throw new NotFound({ prettyMessage: 'tag not found' })
     }
 

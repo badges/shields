@@ -64,7 +64,7 @@ export default class Luarocks extends BaseJsonService {
 
     let version
     if (requestedVersion) {
-      if (!(requestedVersion in moduleInfo)) {
+      if (!Object.hasOwn(moduleInfo, requestedVersion)) {
         throw new NotFound({ prettyMessage: 'version not found' })
       }
       version = requestedVersion

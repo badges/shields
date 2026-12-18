@@ -62,7 +62,7 @@ function getDependencyVersion({
     prod: dependencies,
   }
 
-  if (!(kind in dependencyMaps)) {
+  if (!Object.hasOwn(dependencyMaps, kind)) {
     throw Error(`Not very kind: ${kind}`)
   }
   const range = dependencyMaps[kind][wantedDependency]

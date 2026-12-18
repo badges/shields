@@ -39,7 +39,10 @@ class AuthHelper {
     this._pass = passKey ? config.private[passKey] : undefined
     this.isRequired = isRequired
 
-    if (serviceKey !== undefined && !(serviceKey in config.public.services)) {
+    if (
+      serviceKey !== undefined &&
+      !Object.hasOwn(config.public.services, serviceKey)
+    ) {
       // Keep this as its own error, as it's useful to the programmer as they're
       // getting auth set up.
       throw Error(`Service key ${serviceKey} was missing from config schema`)
@@ -300,7 +303,7 @@ class AuthHelper {
     const expiry = this.constructor._getJwtExpiry(token)
 
     // store in the cache
-    if (!(loginEndpoint in jwtCache)) {
+    if (!Object.hasOwn(jwtCache, loginEndpoint)) {
       jwtCache[loginEndpoint] = {}
     }
     jwtCache[loginEndpoint][username] = { token, expiry }
