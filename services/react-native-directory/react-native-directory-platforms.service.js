@@ -80,11 +80,10 @@ export default class ReactNativeDirectory extends BaseJsonService {
       httpErrors: { 404: 'package not found' },
     })
 
-    const library = response[name]
-    if (!library) {
+    if (!Object.hasOwn(response, name)) {
       throw new NotFound({ prettyMessage: 'package not found' })
     }
 
-    return this.constructor.render(library)
+    return this.constructor.render(response[name])
   }
 }

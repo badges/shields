@@ -147,7 +147,7 @@ export default class W3cValidation extends BaseJsonService {
         type = 'error'
       }
 
-      if (!(type in accumulator)) {
+      if (!Object.hasOwn(accumulator, type)) {
         accumulator[type] = 0
       }
       accumulator[type] += 1

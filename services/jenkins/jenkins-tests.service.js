@@ -84,7 +84,7 @@ export default class JenkinsTests extends JenkinsBase {
   }
 
   transform({ json }) {
-    const testsObject = json.actions.find(o => 'failCount' in o)
+    const testsObject = json.actions.find(o => Object.hasOwn(o, 'failCount'))
     if (!testsObject) {
       throw new InvalidResponse({ prettyMessage: 'no tests found' })
     }

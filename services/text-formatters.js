@@ -46,14 +46,13 @@ function starRating(rating, max = 5) {
  * @returns {string} Currency symbol for the code
  */
 function currencyFromCode(code) {
-  return (
-    {
-      CNY: '¥',
-      EUR: '€',
-      GBP: '₤',
-      USD: '$',
-    }[code] || code
-  )
+  const symbols = {
+    CNY: '¥',
+    EUR: '€',
+    GBP: '₤',
+    USD: '$',
+  }
+  return Object.hasOwn(symbols, code) ? symbols[code] : code
 }
 
 /**

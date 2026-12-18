@@ -82,7 +82,7 @@ export default class AppVeyorTests extends AppVeyorBase {
     const isCompact = compactMessage !== undefined
     const data = await this.fetch({ user, repo, branch })
 
-    if (!('build' in data)) {
+    if (!Object.hasOwn(data, 'build')) {
       return { message: 'no builds found' }
     }
 

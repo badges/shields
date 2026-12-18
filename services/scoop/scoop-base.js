@@ -30,8 +30,10 @@ export class ScoopBase extends ConditionalGithubAuthV3Service {
       })
     }
     const bucket = queryParams.bucket || 'main'
-    let bucketUrl = this.buckets[bucket]
-    if (!bucketUrl) {
+    let bucketUrl
+    if (Object.hasOwn(this.buckets, bucket)) {
+      bucketUrl = this.buckets[bucket]
+    } else {
       // Parsing URL here will throw an error if the url is invalid
       try {
         const url = new URL(decodeURIComponent(bucket))

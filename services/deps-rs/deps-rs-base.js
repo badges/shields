@@ -27,7 +27,7 @@ class BaseDepsRsService extends BaseJsonService {
       invalid: 'lightgrey',
     }
 
-    if (colorMap[normalizedMessage]) {
+    if (Object.hasOwn(colorMap, normalizedMessage)) {
       return colorMap[normalizedMessage]
     }
 

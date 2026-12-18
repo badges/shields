@@ -25,6 +25,7 @@ describe('Text formatters', function () {
     given('GBP').expect('₤')
     given('USD').expect('$')
     given('AUD').expect('AUD')
+    given('constructor').expect('constructor')
   })
 
   test(ordinalNumber, () => {

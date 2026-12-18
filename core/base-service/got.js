@@ -22,7 +22,7 @@ async function sendRequest(gotWrapper, url, options = {}, systemErrors = {}) {
         underlyingError: new Error('Maximum response size exceeded'),
       })
     }
-    if (err.code in systemErrors) {
+    if (Object.hasOwn(systemErrors, err.code)) {
       throw new Inaccessible({
         ...systemErrors[err.code],
         underlyingError: err,

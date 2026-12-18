@@ -57,7 +57,7 @@ function transformAndValidate({ data, key }) {
       traceErrorMessage: 'Key value not valid for dynamic badge',
       traceSuccessMessage: 'Key value after validation',
     },
-    data[key],
+    Object.hasOwn(data, key) ? data[key] : undefined,
     compoundValueSchema,
   )
 }
