@@ -52,11 +52,10 @@ export default class Luarocks extends BaseJsonService {
         404: 'user not found',
       },
     })
-    const moduleData = repository[moduleName]
-    if (!moduleData) {
+    if (!Object.hasOwn(repository, moduleName)) {
       throw new NotFound({ prettyMessage: 'module not found' })
     }
-    return moduleData
+    return repository[moduleName]
   }
 
   async handle({ user, moduleName, version: requestedVersion }) {

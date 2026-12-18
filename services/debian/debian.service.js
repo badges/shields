@@ -75,10 +75,10 @@ export default class Debian extends BaseJsonService {
     // Distribution can change compared to request, for example requesting
     // "stretch" may map to "stable" in results, so can't use value from
     // request as is. Just take the first one instead.
-    const packageData = data[0][packageName]
-    if (!packageData) {
+    if (!Object.hasOwn(data[0], packageName)) {
       throw new InvalidResponse({ prettyMessage: 'invalid response data' })
     }
+    const packageData = data[0][packageName]
     const distKeys = Object.keys(packageData)
     if (!distKeys) {
       throw new NotFound()

@@ -115,7 +115,7 @@ export default class PackagistDependencyVersion extends BasePackagistService {
 
     const depLowerCase = dependency.toLowerCase()
 
-    if (!packageVersion.require[depLowerCase]) {
+    if (!Object.hasOwn(packageVersion.require, depLowerCase)) {
       throw new NotFound({ prettyMessage: 'version requirement not found' })
     }
 

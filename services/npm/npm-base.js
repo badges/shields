@@ -132,17 +132,15 @@ export default class NpmBase extends BaseJsonService {
       packageData = json
     } else {
       const registryTag = tag || 'latest'
-      let latestVersion
-      try {
-        latestVersion = json['dist-tags'][registryTag]
-      } catch (e) {
+      const tags = json?.['dist-tags']
+      if (!tags || !Object.hasOwn(tags, registryTag)) {
         throw new NotFound({ prettyMessage: 'tag not found' })
       }
-      try {
-        packageData = json.versions[latestVersion]
-      } catch (e) {
+      const latestVersion = tags[registryTag]
+      if (!json.versions || !Object.hasOwn(json.versions, latestVersion)) {
         throw new InvalidResponse({ prettyMessage: 'invalid json response' })
       }
+      packageData = json.versions[latestVersion]
     }
 
     return this.constructor._validate(packageData, packageDataSchema)

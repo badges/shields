@@ -3,12 +3,27 @@ import nock from 'nock'
 import { cleanUpNockAfterEach, defaultContext } from '../test-helpers.js'
 // use NPM Version as an example implementation of NpmBase for this test
 import NpmVersion from './npm-version.service.js'
+import { NpmLastUpdateWithTag } from './npm-last-update.service.js'
 
 describe('npm', function () {
+  cleanUpNockAfterEach()
+
+  it('ignores inherited dist tags when looking up the last update', async function () {
+    const scope = nock('https://registry.npmjs.org')
+      .get('/npm')
+      .reply(200, { 'dist-tags': {}, time: {} })
+
+    const badge = await NpmLastUpdateWithTag.invoke(
+      defaultContext,
+      { private: {}, public: { services: { npm: { authorizedOrigins: [] } } } },
+      { packageName: 'npm', tag: 'constructor' },
+    )
+    expect(badge.message).to.equal('tag not found')
+    scope.done()
+  })
+
   describe('auth', function () {
     it('sends the auth information as configured', async function () {
-      cleanUpNockAfterEach()
-
       const token = 'abc123'
 
       const scope = nock('https://registry.npmjs.org', {

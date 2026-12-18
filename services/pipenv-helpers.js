@@ -59,7 +59,10 @@ function getDependencyVersion({
     throw Error(`Not very kind: ${kind}`)
   }
 
-  if (!Object.hasOwn(dependenciesOfKind, wantedDependency)) {
+  if (
+    !dependenciesOfKind ||
+    !Object.hasOwn(dependenciesOfKind, wantedDependency)
+  ) {
     throw new InvalidParameter({
       prettyMessage: `${kind} dependency not found`,
     })
