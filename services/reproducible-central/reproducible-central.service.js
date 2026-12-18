@@ -89,6 +89,8 @@ export default class ReproducibleCentral extends BaseJsonService {
       groupId,
       artifactId,
     })
-    return this.constructor.render(versions[version])
+    return this.constructor.render(
+      Object.hasOwn(versions, version) ? versions[version] : undefined,
+    )
   }
 }

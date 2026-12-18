@@ -153,7 +153,7 @@ export default class RosVersion extends GithubAuthV4Service {
     const validatedDistro = this._validate(distro, distroSchema, {
       prettyErrorMessage: 'invalid distribution.yml',
     })
-    if (!validatedDistro.repositories[repoName]) {
+    if (!Object.hasOwn(validatedDistro.repositories, repoName)) {
       throw new NotFound({ prettyMessage: `repo not found: ${repoName}` })
     }
 

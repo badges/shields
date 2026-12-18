@@ -185,6 +185,13 @@ describe('coalesceBadge', function () {
       ).and.not.to.be.empty
     })
 
+    it('ignores inherited logo aliases', function () {
+      for (const logo of ['constructor', '__proto__']) {
+        expect(coalesceBadge({ logo }, { message: 'passing' }, {}).logo).to.be
+          .undefined
+      }
+    })
+
     it('applies the named logo with color', function () {
       expect(
         coalesceBadge({}, { namedLogo: 'dependabot', logoColor: 'blue' }, {})
