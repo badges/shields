@@ -185,6 +185,15 @@ describe('coalesceBadge', function () {
       ).and.not.to.be.empty
     })
 
+    it('ignores logo names that match Object.prototype properties', function () {
+      expect(
+        coalesceBadge({ logo: 'constructor' }, { message: 'passing' }, {}).logo,
+      ).to.be.undefined
+      expect(
+        coalesceBadge({ logo: '__proto__' }, { message: 'passing' }, {}).logo,
+      ).to.be.undefined
+    })
+
     it('applies the named logo with color', function () {
       expect(
         coalesceBadge({}, { namedLogo: 'dependabot', logoColor: 'blue' }, {})
