@@ -120,15 +120,12 @@ export default class W3cValidation extends BaseJsonService {
     if (messages.length === 1) {
       const { subType, type, message } = messages[0]
       if (type === 'non-document-error' && subType === 'io') {
-        let notFound = false
-        if (
+        let notFound =
           message ===
           'HTTP resource not retrievable. The HTTP status from the remote server was: 404.'
-        ) {
-          notFound = true
-        } else if (message.endsWith('Name or service not known')) {
-          const domain = message.split(':')[0].trim()
-          notFound = url.indexOf(domain) !== -1
+        if (message.endsWith('Name or service not known')) {
+          const domain = new URL(url).hostname
+          notFound = message.indexOf(domain) !== -1
         }
 
         if (notFound) {
