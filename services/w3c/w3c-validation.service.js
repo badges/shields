@@ -60,7 +60,7 @@ export default class W3cValidation extends BaseJsonService {
           }),
           queryParam({
             name: 'targetUrl',
-            example: 'https://validator.nu/',
+            example: 'https://shields.io',
             required: true,
             description: 'URL of the document to be validate',
           }),
@@ -103,7 +103,7 @@ export default class W3cValidation extends BaseJsonService {
 
   async fetch(targetUrl, preset, parser) {
     return this._requestJson({
-      url: 'https://validator.nu/',
+      url: 'https://validator.w3.org/nu/',
       schema,
       options: {
         searchParams: {
@@ -120,15 +120,12 @@ export default class W3cValidation extends BaseJsonService {
     if (messages.length === 1) {
       const { subType, type, message } = messages[0]
       if (type === 'non-document-error' && subType === 'io') {
-        let notFound = false
-        if (
+        let notFound =
           message ===
           'HTTP resource not retrievable. The HTTP status from the remote server was: 404.'
-        ) {
-          notFound = true
-        } else if (message.endsWith('Name or service not known')) {
-          const domain = message.split(':')[0].trim()
-          notFound = url.indexOf(domain) !== -1
+        if (message.endsWith('Name or service not known')) {
+          const domain = new URL(url).hostname
+          notFound = message.indexOf(domain) !== -1
         }
 
         if (notFound) {

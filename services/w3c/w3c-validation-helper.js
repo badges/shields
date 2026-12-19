@@ -88,7 +88,7 @@ The rules are as follows:
   <li>non-document-error: These messages are counted as errors</li>
 </ul>
 
-This badge relies on the https://validator.nu/ service to perform the validation.
+This badge relies on the https://validator.w3.org/nu/ service to perform the validation.
 Please refer to https://about.validator.nu/ for the full documentation and Terms of service.
 `
 
