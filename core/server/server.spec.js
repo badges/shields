@@ -511,6 +511,47 @@ describe('The server', function () {
       ])
     })
 
+    it('should not require an ecosyste.ms contact email', function () {
+      const customConfig = config.util.toObject()
+      delete customConfig.private.ecosystems_contact_email
+
+      expect(() => new Server(customConfig)).to.not.throw()
+    })
+
+    it('should read the ecosyste.ms contact email from the environment', function () {
+      this.timeout(5000)
+      const email = 'operator@example.com'
+      const script = `
+        import config from 'config'
+        import Server from './core/server/server.js'
+        const server = new Server(config.util.toObject())
+        console.log(server.config.private.ecosystems_contact_email)
+      `
+      const result = execFileSync(
+        process.execPath,
+        ['--input-type=module', '--eval', script],
+        {
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            NODE_CONFIG_ENV: 'test',
+            ECOSYSTEMS_CONTACT_EMAIL: email,
+          },
+        },
+      )
+
+      expect(result.trim().split('\n').at(-1)).to.equal(email)
+    })
+
+    it('should reject an invalid ecosyste.ms contact email', function () {
+      const customConfig = config.util.toObject()
+      customConfig.private.ecosystems_contact_email = 'not-an-email'
+
+      expect(() => new Server(customConfig)).to.throw(
+        'Private configuration is invalid. Check these paths: ecosystems_contact_email',
+      )
+    })
+
     describe('influx', function () {
       let customConfig
       beforeEach(function () {
