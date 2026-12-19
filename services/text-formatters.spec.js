@@ -22,7 +22,7 @@ describe('Text formatters', function () {
   test(currencyFromCode, () => {
     given('CNY').expect('¥')
     given('EUR').expect('€')
-    given('GBP').expect('₤')
+    given('GBP').expect('£')
     given('USD').expect('$')
     given('AUD').expect('AUD')
   })
