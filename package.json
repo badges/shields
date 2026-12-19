@@ -57,7 +57,7 @@
     "qs": "^6.17.2",
     "re2": "^1.27.2",
     "semver": "~7.8.5",
-    "simple-icons": "16.39.0",
+    "simple-icons": "16.41.0",
     "smol-toml": "1.9.1",
     "svg-path-bbox": "^2.1.0",
     "svgpath": "^2.6.0",

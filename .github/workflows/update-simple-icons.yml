@@ -35,6 +35,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: '${{ secrets.GITHUB_TOKEN }}'
+          author: 'github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>'
           commit-message: Update simple-icons to ${{ steps.simple_icons_version.outputs.version }}
           title: Update simple-icons to ${{ steps.simple_icons_version.outputs.version }}
           body: |
