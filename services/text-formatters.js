@@ -50,7 +50,7 @@ function currencyFromCode(code) {
     {
       CNY: '¥',
       EUR: '€',
-      GBP: '₤',
+      GBP: '£',
       USD: '$',
     }[code] || code
   )
