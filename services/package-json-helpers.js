@@ -65,14 +65,14 @@ function getDependencyVersion({
   if (!(kind in dependencyMaps)) {
     throw Error(`Not very kind: ${kind}`)
   }
-  const range = dependencyMaps[kind][wantedDependency]
-  if (range === undefined) {
+  const dependencyMap = dependencyMaps[kind]
+  if (!Object.hasOwn(dependencyMap, wantedDependency)) {
     throw new InvalidParameter({
       prettyMessage: `${kind} dependency not found`,
     })
   }
 
-  return range
+  return dependencyMap[wantedDependency]
 }
 
 export { isDependencyMap, isPackageJsonWithDependencies, getDependencyVersion }
