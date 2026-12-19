@@ -60,7 +60,7 @@ export default class W3cValidation extends BaseJsonService {
           }),
           queryParam({
             name: 'targetUrl',
-            example: 'https://validator.nu/',
+            example: 'https://shields.io',
             required: true,
             description: 'URL of the document to be validate',
           }),
