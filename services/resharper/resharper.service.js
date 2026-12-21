@@ -6,5 +6,5 @@ export default createServiceFamily({
   serviceBaseUrl: 'resharper',
   apiBaseUrl: 'https://resharper-plugins.jetbrains.com/api/v2',
   title: 'JetBrains ReSharper plugins',
-  examplePackageName: 'StyleCop.StyleCop',
+  examplePackageName: 'JetBrains.Unity',
 })
