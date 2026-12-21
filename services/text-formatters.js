@@ -141,11 +141,4 @@ function maybePluralize(singular, countable, plural) {
   }
 }
 
-export {
-  starRating,
-  ordinalNumber,
-  metric,
-  omitv,
-  addv,
-  maybePluralize,
-}
+export { starRating, ordinalNumber, metric, omitv, addv, maybePluralize }
