@@ -39,24 +39,6 @@ function starRating(rating, max = 5) {
 }
 
 /**
- * Converts the ISO 4217 code to the corresponding currency symbol.
- * If the the symbol for the code is not found, then the code itself is returned.
- *
- * @param {string} code - ISO 4217 code
- * @returns {string} Currency symbol for the code
- */
-function currencyFromCode(code) {
-  return (
-    {
-      CNY: '¥',
-      EUR: '€',
-      GBP: '₤',
-      USD: '$',
-    }[code] || code
-  )
-}
-
-/**
  * Calculates the ordinal number of the given number.
  * For example, if the input is 1, the output is “1ˢᵗ”.
  *
@@ -159,12 +141,4 @@ function maybePluralize(singular, countable, plural) {
   }
 }
 
-export {
-  starRating,
-  currencyFromCode,
-  ordinalNumber,
-  metric,
-  omitv,
-  addv,
-  maybePluralize,
-}
+export { starRating, ordinalNumber, metric, omitv, addv, maybePluralize }

@@ -1,7 +1,6 @@
 import { test, given } from 'sazerac'
 import {
   starRating,
-  currencyFromCode,
   ordinalNumber,
   metric,
   omitv,
@@ -17,14 +16,6 @@ describe('Text formatters', function () {
     given(2.2).expect('★★¼☆☆')
     given(3).expect('★★★☆☆')
     given(2, 4).expect('★★☆☆')
-  })
-
-  test(currencyFromCode, () => {
-    given('CNY').expect('¥')
-    given('EUR').expect('€')
-    given('GBP').expect('₤')
-    given('USD').expect('$')
-    given('AUD').expect('AUD')
   })
 
   test(ordinalNumber, () => {
