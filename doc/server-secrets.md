@@ -170,11 +170,15 @@ Provide a username and password to give your self-hosted Shields installation ac
 
 Provide a username and password to give your self-hosted Shields installation access to a private JIRA instance.
 
-### Libraries.io/Bower
+### Bower (ecosyste.ms)
+
+- `ECOSYSTEMS_CONTACT_EMAIL` (yml: `private.ecosystems_contact_email`)
+
+Set an operator contact email to use the [ecosyste.ms polite pool](https://docs.ecosyste.ms/docs/usage/authentication/#polite-pool). Shields sends the email in the User-Agent for Bower package requests. Without it, requests use the anonymous pool.
+
+### Libraries.io
 
 - `LIBRARIESIO_TOKENS` (yml: `private.librariesio_tokens`)
-
-Note that the Bower badges utilize the Libraries.io API, so use this secret for both Libraries.io badges and/or Bower badges.
 
 Just like the `*_ORIGINS` type secrets, this value can accept a single token as a string, or a group of tokens provided as an array of strings. For example:
 
