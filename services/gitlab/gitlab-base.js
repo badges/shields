@@ -1,4 +1,7 @@
-import { BaseJsonService } from '../index.js'
+import { BaseJsonService, InvalidResponse } from '../index.js'
+
+// Custom GitLab instances control the page count. Bound work per badge.
+const maxPages = 10
 
 export default class GitLabBase extends BaseJsonService {
   static auth = {
@@ -18,10 +21,14 @@ export default class GitLabBase extends BaseJsonService {
   }
 
   async fetchPage({ page, requestParams, schema }) {
+    const { options } = requestParams
     const { res, buffer } = await this._request(
       this.authHelper.withBearerAuthHeader({
         ...requestParams,
-        ...{ options: { searchParams: { page } } },
+        options: {
+          ...options,
+          searchParams: { ...options.searchParams, page },
+        },
       }),
     )
 
@@ -41,8 +48,11 @@ export default class GitLabBase extends BaseJsonService {
       url,
       options: {
         headers: { Accept: 'application/json' },
-        searchParams: { per_page: 100 },
         ...options,
+        searchParams: {
+          per_page: firstPageOnly ? 1 : 100,
+          ...options?.searchParams,
+        },
       },
       httpErrors,
     }
@@ -51,17 +61,21 @@ export default class GitLabBase extends BaseJsonService {
       res: { headers },
       data,
     } = await this.fetchPage({ page: 1, requestParams, schema })
-    const numberOfPages = headers['x-total-pages']
-
-    if (numberOfPages === 1 || firstPageOnly) {
+    if (firstPageOnly || data.length === 0) {
       return data
     }
 
-    const pageData = await Promise.all(
-      [...Array(numberOfPages - 1).keys()].map((_, i) =>
-        this.fetchPage({ page: ++i + 1, requestParams, schema }),
-      ),
-    )
-    return [...data].concat(...pageData)
+    const pageCount = headers['x-total-pages']
+    if (typeof pageCount !== 'string' || !/^[1-9]\d*$/.test(pageCount)) {
+      throw new InvalidResponse({ prettyMessage: 'invalid page count' })
+    }
+    const totalPages = Math.min(Number(pageCount), maxPages)
+
+    const pages = [data]
+    for (let page = 2; page <= totalPages; page++) {
+      const result = await this.fetchPage({ page, requestParams, schema })
+      pages.push(result.data)
+    }
+    return pages.flat()
   }
 }
