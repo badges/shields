@@ -1,4 +1,7 @@
-import { withRegex, isVPlusTripleDottedVersion } from '../test-validators.js'
+import {
+  withRegex,
+  isVPlusDottedVersionNClausesWithOptionalSuffix,
+} from '../test-validators.js'
 import { createServiceTester } from '../tester.js'
 
 export const t = await createServiceTester()
@@ -9,15 +12,15 @@ t.create('version - repository')
     label: 'galaxytoolshed',
     message: withRegex(/^([\w\d]+)$/),
   })
-t.create('version - tool').get('/sra_tools/iuc/fastq_dump.json').expectBadge({
+t.create('version - tool').get('/sra_tools/iuc/fasterq_dump.json').expectBadge({
   label: 'galaxytoolshed',
-  message: isVPlusTripleDottedVersion,
+  message: isVPlusDottedVersionNClausesWithOptionalSuffix,
 })
 t.create('version - requirement')
-  .get('/sra_tools/iuc/fastq_dump/perl.json')
+  .get('/sra_tools/iuc/fasterq_dump/samtools.json')
   .expectBadge({
     label: 'galaxytoolshed',
-    message: isVPlusTripleDottedVersion,
+    message: isVPlusDottedVersionNClausesWithOptionalSuffix,
   })
 
 // Not found
