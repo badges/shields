@@ -20,3 +20,7 @@ t.create('/d URL should return deprecated badge')
     label: 'mozilla-add-on',
     message: 'https://github.com/badges/shields/pull/11583',
   })
+
+t.create('Thunderbird weekly downloads')
+  .get('/dw/quickfolders-tabbed-folders.json?registry=thunderbird')
+  .expectBadge({ label: 'downloads', message: isMetricOverTimePeriod })
