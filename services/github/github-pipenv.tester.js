@@ -72,6 +72,15 @@ t.create('Locked version of dev dependency (branch)')
     message: isBlackVersion,
   })
 
+t.create('Locked version of dev dependency (published name)')
+  .get(
+    '/locked/dependency-version/metabolize/rq-dashboard-on-heroku/dev/typed_ast.json',
+  )
+  .expectBadge({
+    label: 'typed_ast',
+    message: isVPlusDottedVersionNClausesWithOptionalSuffix,
+  })
+
 t.create('Locked version of unknown dependency')
   .get(
     '/locked/dependency-version/metabolize/rq-dashboard-on-heroku/dev/i-made-this-up.json',

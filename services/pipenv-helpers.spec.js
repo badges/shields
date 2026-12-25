@@ -115,6 +115,57 @@ describe('getDependencyVersion', function () {
     ).to.deep.equal({ ref: '2df5a2b' })
   })
 
+  it('finds a package by the name it is published under', function () {
+    const lockfileData = {
+      default: {
+        ...packages,
+        jinja2: { version: '==3.1.4' },
+        'typed-ast': { version: '==1.5.4' },
+        'zope.interface': { version: '==7.2' },
+      },
+      develop: {},
+    }
+    expect(
+      getDependencyVersion({ wantedDependency: 'Django', lockfileData }),
+    ).to.deep.equal({ ref: '1.11.4001' })
+    expect(
+      getDependencyVersion({ wantedDependency: 'Jinja2', lockfileData }),
+    ).to.deep.equal({ version: '3.1.4' })
+    expect(
+      getDependencyVersion({
+        wantedDependency: 'typed_ast',
+        lockfileData,
+      }),
+    ).to.deep.equal({ version: '1.5.4' })
+    expect(
+      getDependencyVersion({
+        wantedDependency: 'Zope.Interface',
+        lockfileData,
+      }),
+    ).to.deep.equal({ version: '7.2' })
+    expect(
+      getDependencyVersion({
+        wantedDependency: 'discordlists.py',
+        lockfileData,
+      }),
+    ).to.deep.equal({ ref: '2df5a2b' })
+  })
+
+  it('prefers an exact match over a normalized one', function () {
+    expect(
+      getDependencyVersion({
+        wantedDependency: 'Foo',
+        lockfileData: {
+          default: {
+            foo: { version: '==1.0.0' },
+            Foo: { version: '==2.0.0' },
+          },
+          develop: {},
+        },
+      }),
+    ).to.deep.equal({ version: '2.0.0' })
+  })
+
   it('throws if no version or ref', function () {
     expect(() =>
       getDependencyVersion({
