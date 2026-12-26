@@ -92,9 +92,57 @@ describe('The badge generator', function () {
         format: 'svg',
       })
     })
+
+    for (const style of [
+      'flat',
+      'flat-square',
+      'plastic',
+      'social',
+      'for-the-badge',
+    ]) {
+      it(`should preserve consecutive spaces (${style})`, function () {
+        const svg = makeBadge({
+          label: 'foo   bar',
+          message: 'baz  qux',
+          format: 'svg',
+          style,
+        })
+        expect(svg).not.to.match(/ {2}/)
+        expect(svg).to.match(/foo\u00a0{3}bar/i)
+        expect(svg).to.match(/baz\u00a0{2}qux/i)
+      })
+    }
+
+    it('should not change single spaces', function () {
+      const svg = makeBadge({
+        label: 'foo bar',
+        message: 'baz qux',
+        format: 'svg',
+      })
+      expect(svg).not.to.include('\u00a0')
+      expect(svg).to.include('foo bar')
+    })
+
+    it('should not change the width of consecutive spaces', function () {
+      const width = svg => svg.match(/<svg [^>]*width="([\d.]+)"/)[1]
+      const spaces = makeBadge({ label: 'a    b', message: 'c', format: 'svg' })
+      const nbsp = makeBadge({
+        label: 'a\u00a0\u00a0\u00a0\u00a0b',
+        message: 'c',
+        format: 'svg',
+      })
+      expect(width(spaces)).to.equal(width(nbsp))
+    })
   })
 
   describe('JSON', function () {
+    it('should keep consecutive spaces as ordinary spaces', function () {
+      const json = JSON.parse(
+        makeBadge({ label: 'foo   bar', message: 'baz', format: 'json' }),
+      )
+      expect(json.label).to.equal('foo   bar')
+    })
+
     it('should produce the expected JSON', function () {
       const json = makeBadge({
         label: 'cactus',
