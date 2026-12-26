@@ -76,6 +76,18 @@ Bitbucket badges use basic auth. Provide a username and password to give your se
 
 Bitbucket badges use basic auth. Provide a username and password to give your self-hosted Shields installation access to a private Bitbucket Server instance.
 
+### Cloudflare Analytics
+
+- `CLOUDFLARE_ACCOUNT_ID` (yml: `private.cloudflare_account_id`)
+- `CLOUDFLARE_ZONE_ID` (yml: `private.cloudflare_zone_id`)
+- `CLOUDFLARE_API_TOKEN` (yml: `private.cloudflare_api_token`)
+
+These optional settings enable the public `/shields/traffic/{metric}` badges. Configure them only for the Shields.io deployment, with a read-only analytics token for the account and zone. They are independent of `REQUIRE_CLOUDFLARE`.
+
+The badges cover the last 30 complete UTC days. `requests` and `data-served` report estimated client requests and response bytes for `img.shields.io`, including cache hits. `unique-visitors` reports unique IP addresses across the entire zone, including bots and proxies.
+
+Each server instance fetches all three metrics on the first request after UTC midnight. If a refresh fails, the server can reuse the previous day's data and retry after five minutes.
+
 ### CurseForge
 
 - `CURSEFORGE_API_KEY` (yml: `private.curseforge_api_key`)
