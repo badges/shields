@@ -145,48 +145,34 @@ class Badge {
     links,
     logo,
     logoWidth,
-    logoPadding,
     color = '#4b0',
     labelColor,
     idSuffix = '',
   }) {
-    const horizPadding = 5
-    const hasLogo = !!logo
-    const totalLogoWidth = logoWidth + logoPadding
+    const logoPadding = 5
+    // Text has its own side bearings. Use the same inset on both sides.
+    const textPadding = 4
     const accessibleText = createAccessibleText({ label, message })
+    const needsLabelRect = Boolean(label || (logo && labelColor))
+    const logoOnly = logo && !label && !message
+    const logoSpace = logo ? logoPadding + logoWidth : 0
+    labelColor = label || logo ? labelColor || '#555' : color
 
-    const hasLabel = label.length || labelColor
-    if (labelColor == null) {
-      labelColor = '#555'
-    }
-    labelColor = hasLabel || hasLogo ? labelColor : color
-
-    const labelTextMinX = horizPadding + totalLogoWidth + 1
     const labelWidth = label.length
       ? preferredWidthOf(label, { font: WIDTH_FONT })
       : 0
-    const leftWidth = hasLabel
-      ? labelWidth + 2 * horizPadding + totalLogoWidth
-      : 0
+    const labelTextMinX = logoSpace + textPadding
+    const labelSpace = label ? labelWidth + 2 * textPadding : logoPadding
+    const leftWidth = needsLabelRect ? logoSpace + labelSpace : 0
 
-    // Leave a pixel for the text's side bearing next to a logo or divider.
-    const textPadding = horizPadding - 1
-    const logoOnly = hasLogo && !label && !message
     const messageWidth = logoOnly
       ? 0
       : preferredWidthOf(message, { font: WIDTH_FONT })
-    const messageLogoWidth = hasLogo && !hasLabel ? horizPadding + logoWidth : 0
-    const messageTextMinX =
-      leftWidth +
-      messageLogoWidth +
-      (hasLabel || hasLogo ? textPadding : horizPadding)
-    let rightWidth
-    if (logoOnly) {
-      rightWidth = hasLabel ? 0 : logoWidth + 2 * horizPadding
-    } else {
-      const messagePadding = hasLogo ? textPadding : horizPadding
-      rightWidth = messageLogoWidth + messageWidth + 2 * messagePadding
-    }
+    const messageLogoSpace = needsLabelRect ? 0 : logoSpace
+    const messageTextMinX = leftWidth + messageLogoSpace + textPadding
+    const messageSpace = logoOnly ? logoPadding : messageWidth + 2 * textPadding
+    const rightWidth =
+      needsLabelRect && logoOnly ? 0 : messageLogoSpace + messageSpace
 
     const width = leftWidth + rightWidth
 
@@ -207,7 +193,7 @@ class Badge {
 
     this.logoElement = getLogoElement({
       logo,
-      horizPadding,
+      horizPadding: logoPadding,
       badgeHeight: this.constructor.height,
       logoWidth,
     })

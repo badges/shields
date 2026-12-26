@@ -1,7 +1,7 @@
 exports['The badge generator SVG should match snapshot 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="20"
   role="img"
   aria-label="cactus: grown"
@@ -12,11 +12,11 @@ exports['The badge generator SVG should match snapshot 1'] = `
     <stop offset="0" stop-color="#bbb" stop-opacity=".1" />
     <stop offset="1" stop-opacity=".1" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="20" rx="3" /></clipPath>
+  <clipPath id="r"><rect width="86" height="20" rx="3" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="20" fill="#555" />
-    <rect x="45" width="45" height="20" fill="#4b0" />
-    <rect width="90" height="20" fill="url(#s)" />
+    <rect width="43" height="20" fill="#555" />
+    <rect x="43" width="43" height="20" fill="#4b0" />
+    <rect width="86" height="20" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -28,7 +28,7 @@ exports['The badge generator SVG should match snapshot 1'] = `
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="235"
+          x="215"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -36,14 +36,14 @@ exports['The badge generator SVG should match snapshot 1'] = `
         >
           cactus
         </text>
-        <text x="235" y="150" fill-opacity=".3" textLength="350">cactus</text>
+        <text x="215" y="150" fill-opacity=".3" textLength="350">cactus</text>
       </g>
-      <text x="235" y="140" textLength="350">cactus</text>
+      <text x="215" y="140" textLength="350">cactus</text>
     </g>
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="665"
+          x="645"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -51,9 +51,9 @@ exports['The badge generator SVG should match snapshot 1'] = `
         >
           grown
         </text>
-        <text x="665" y="150" fill-opacity=".3" textLength="350">grown</text>
+        <text x="645" y="150" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="665" y="140" textLength="350">grown</text>
+      <text x="645" y="140" textLength="350">grown</text>
     </g>
   </g>
 </svg>
@@ -63,7 +63,7 @@ exports['The badge generator SVG should match snapshot 1'] = `
 exports['The badge generator "flat" template badge generation should match snapshots: message/label, no logo 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="20"
   role="img"
   aria-label="cactus: grown"
@@ -74,11 +74,11 @@ exports['The badge generator "flat" template badge generation should match snaps
     <stop offset="0" stop-color="#bbb" stop-opacity=".1" />
     <stop offset="1" stop-opacity=".1" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="20" rx="3" /></clipPath>
+  <clipPath id="r"><rect width="86" height="20" rx="3" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="20" fill="#0f0" />
-    <rect x="45" width="45" height="20" fill="#b3e" />
-    <rect width="90" height="20" fill="url(#s)" />
+    <rect width="43" height="20" fill="#0f0" />
+    <rect x="43" width="43" height="20" fill="#b3e" />
+    <rect width="86" height="20" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -90,7 +90,7 @@ exports['The badge generator "flat" template badge generation should match snaps
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="235"
+          x="215"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -98,14 +98,14 @@ exports['The badge generator "flat" template badge generation should match snaps
         >
           cactus
         </text>
-        <text x="235" y="150" fill-opacity=".3" textLength="350">cactus</text>
+        <text x="215" y="150" fill-opacity=".3" textLength="350">cactus</text>
       </g>
-      <text x="235" y="140" textLength="350">cactus</text>
+      <text x="215" y="140" textLength="350">cactus</text>
     </g>
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="665"
+          x="645"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -113,9 +113,9 @@ exports['The badge generator "flat" template badge generation should match snaps
         >
           grown
         </text>
-        <text x="665" y="150" fill-opacity=".3" textLength="350">grown</text>
+        <text x="645" y="150" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="665" y="140" textLength="350">grown</text>
+      <text x="645" y="140" textLength="350">grown</text>
     </g>
   </g>
 </svg>
@@ -194,7 +194,7 @@ exports['The badge generator "flat" template badge generation should match snaps
 exports['The badge generator "flat" template badge generation should match snapshots: message only, no logo 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="45"
+  width="43"
   height="20"
   role="img"
   aria-label="grown"
@@ -205,11 +205,11 @@ exports['The badge generator "flat" template badge generation should match snaps
     <stop offset="0" stop-color="#bbb" stop-opacity=".1" />
     <stop offset="1" stop-opacity=".1" />
   </linearGradient>
-  <clipPath id="r"><rect width="45" height="20" rx="3" /></clipPath>
+  <clipPath id="r"><rect width="43" height="20" rx="3" /></clipPath>
   <g clip-path="url(#r)">
     <rect width="0" height="20" fill="#b3e" />
-    <rect x="0" width="45" height="20" fill="#b3e" />
-    <rect width="45" height="20" fill="url(#s)" />
+    <rect x="0" width="43" height="20" fill="#b3e" />
+    <rect width="43" height="20" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -221,7 +221,7 @@ exports['The badge generator "flat" template badge generation should match snaps
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="225"
+          x="215"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -229,9 +229,9 @@ exports['The badge generator "flat" template badge generation should match snaps
         >
           grown
         </text>
-        <text x="225" y="150" fill-opacity=".3" textLength="350">grown</text>
+        <text x="215" y="150" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="225" y="140" textLength="350">grown</text>
+      <text x="215" y="140" textLength="350">grown</text>
     </g>
   </g>
 </svg>
@@ -347,17 +347,17 @@ exports['The badge generator "flat" template badge generation should match snaps
 `
 
 exports['The badge generator "flat" template badge generation should match snapshots: message/label, with links 1'] = `
-<svg xmlns="http://www.w3.org/2000/svg" width="90" height="20">
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="20">
   <filter id="blur"><feGaussianBlur stdDeviation="16" /></filter>
   <linearGradient id="s" x2="0" y2="100%">
     <stop offset="0" stop-color="#bbb" stop-opacity=".1" />
     <stop offset="1" stop-opacity=".1" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="20" rx="3" /></clipPath>
+  <clipPath id="r"><rect width="86" height="20" rx="3" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="20" fill="#0f0" />
-    <rect x="45" width="45" height="20" fill="#b3e" />
-    <rect width="90" height="20" fill="url(#s)" />
+    <rect width="43" height="20" fill="#0f0" />
+    <rect x="43" width="43" height="20" fill="#b3e" />
+    <rect width="86" height="20" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -367,11 +367,11 @@ exports['The badge generator "flat" template badge generation should match snaps
     font-size="110"
   >
     <a target="_blank" href="https://shields.io/">
-      <rect width="45" x="0" height="20" fill="rgba(0,0,0,0)" />
+      <rect width="43" x="0" height="20" fill="rgba(0,0,0,0)" />
       <g transform="scale(.1)">
         <g aria-hidden="true" fill="#010101">
           <text
-            x="235"
+            x="215"
             y="150"
             fill-opacity=".8"
             filter="url(#blur)"
@@ -379,17 +379,17 @@ exports['The badge generator "flat" template badge generation should match snaps
           >
             cactus
           </text>
-          <text x="235" y="150" fill-opacity=".3" textLength="350">cactus</text>
+          <text x="215" y="150" fill-opacity=".3" textLength="350">cactus</text>
         </g>
-        <text x="235" y="140" textLength="350">cactus</text>
+        <text x="215" y="140" textLength="350">cactus</text>
       </g>
     </a>
     <a target="_blank" href="https://www.google.co.uk/">
-      <rect width="45" x="45" height="20" fill="rgba(0,0,0,0)" />
+      <rect width="43" x="43" height="20" fill="rgba(0,0,0,0)" />
       <g transform="scale(.1)">
         <g aria-hidden="true" fill="#010101">
           <text
-            x="665"
+            x="645"
             y="150"
             fill-opacity=".8"
             filter="url(#blur)"
@@ -397,9 +397,9 @@ exports['The badge generator "flat" template badge generation should match snaps
           >
             grown
           </text>
-          <text x="665" y="150" fill-opacity=".3" textLength="350">grown</text>
+          <text x="645" y="150" fill-opacity=".3" textLength="350">grown</text>
         </g>
-        <text x="665" y="140" textLength="350">grown</text>
+        <text x="645" y="140" textLength="350">grown</text>
       </g>
     </a>
   </g>
@@ -410,7 +410,7 @@ exports['The badge generator "flat" template badge generation should match snaps
 exports['The badge generator "flat" template badge generation should match snapshots: black text when the label color is light 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="20"
   role="img"
   aria-label="cactus: grown"
@@ -421,11 +421,11 @@ exports['The badge generator "flat" template badge generation should match snaps
     <stop offset="0" stop-color="#bbb" stop-opacity=".1" />
     <stop offset="1" stop-opacity=".1" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="20" rx="3" /></clipPath>
+  <clipPath id="r"><rect width="86" height="20" rx="3" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="20" fill="#f3f3f3" />
-    <rect x="45" width="45" height="20" fill="#000" />
-    <rect width="90" height="20" fill="url(#s)" />
+    <rect width="43" height="20" fill="#f3f3f3" />
+    <rect x="43" width="43" height="20" fill="#000" />
+    <rect width="86" height="20" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -437,7 +437,7 @@ exports['The badge generator "flat" template badge generation should match snaps
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#ccc">
         <text
-          x="235"
+          x="215"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -445,14 +445,14 @@ exports['The badge generator "flat" template badge generation should match snaps
         >
           cactus
         </text>
-        <text x="235" y="150" fill-opacity=".3" textLength="350">cactus</text>
+        <text x="215" y="150" fill-opacity=".3" textLength="350">cactus</text>
       </g>
-      <text x="235" y="140" textLength="350" fill="#333">cactus</text>
+      <text x="215" y="140" textLength="350" fill="#333">cactus</text>
     </g>
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="665"
+          x="645"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -460,9 +460,9 @@ exports['The badge generator "flat" template badge generation should match snaps
         >
           grown
         </text>
-        <text x="665" y="150" fill-opacity=".3" textLength="350">grown</text>
+        <text x="645" y="150" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="665" y="140" textLength="350">grown</text>
+      <text x="645" y="140" textLength="350">grown</text>
     </g>
   </g>
 </svg>
@@ -472,7 +472,7 @@ exports['The badge generator "flat" template badge generation should match snaps
 exports['The badge generator "flat" template badge generation should match snapshots: black text when the message color is light 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="20"
   role="img"
   aria-label="cactus: grown"
@@ -483,11 +483,11 @@ exports['The badge generator "flat" template badge generation should match snaps
     <stop offset="0" stop-color="#bbb" stop-opacity=".1" />
     <stop offset="1" stop-opacity=".1" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="20" rx="3" /></clipPath>
+  <clipPath id="r"><rect width="86" height="20" rx="3" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="20" fill="#000" />
-    <rect x="45" width="45" height="20" fill="#e2ffe1" />
-    <rect width="90" height="20" fill="url(#s)" />
+    <rect width="43" height="20" fill="#000" />
+    <rect x="43" width="43" height="20" fill="#e2ffe1" />
+    <rect width="86" height="20" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -499,7 +499,7 @@ exports['The badge generator "flat" template badge generation should match snaps
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="235"
+          x="215"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -507,14 +507,14 @@ exports['The badge generator "flat" template badge generation should match snaps
         >
           cactus
         </text>
-        <text x="235" y="150" fill-opacity=".3" textLength="350">cactus</text>
+        <text x="215" y="150" fill-opacity=".3" textLength="350">cactus</text>
       </g>
-      <text x="235" y="140" textLength="350">cactus</text>
+      <text x="215" y="140" textLength="350">cactus</text>
     </g>
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#ccc">
         <text
-          x="665"
+          x="645"
           y="150"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -522,9 +522,9 @@ exports['The badge generator "flat" template badge generation should match snaps
         >
           grown
         </text>
-        <text x="665" y="150" fill-opacity=".3" textLength="350">grown</text>
+        <text x="645" y="150" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="665" y="140" textLength="350" fill="#333">grown</text>
+      <text x="645" y="140" textLength="350" fill="#333">grown</text>
     </g>
   </g>
 </svg>
@@ -534,15 +534,15 @@ exports['The badge generator "flat" template badge generation should match snaps
 exports['The badge generator "flat-square" template badge generation should match snapshots: message/label, no logo 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="20"
   role="img"
   aria-label="cactus: grown"
 >
   <title>cactus: grown</title>
   <g shape-rendering="crispEdges">
-    <rect width="45" height="20" fill="#0f0" />
-    <rect x="45" width="45" height="20" fill="#b3e" />
+    <rect width="43" height="20" fill="#0f0" />
+    <rect x="43" width="43" height="20" fill="#b3e" />
   </g>
   <g
     fill="#fff"
@@ -551,8 +551,8 @@ exports['The badge generator "flat-square" template badge generation should matc
     text-rendering="geometricPrecision"
     font-size="110"
   >
-    <text x="235" y="140" textLength="350" transform="scale(.1)">cactus</text>
-    <text x="665" y="140" textLength="350" transform="scale(.1)">grown</text>
+    <text x="215" y="140" textLength="350" transform="scale(.1)">cactus</text>
+    <text x="645" y="140" textLength="350" transform="scale(.1)">grown</text>
   </g>
 </svg>
 
@@ -595,7 +595,7 @@ exports['The badge generator "flat-square" template badge generation should matc
 exports['The badge generator "flat-square" template badge generation should match snapshots: message only, no logo 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="45"
+  width="43"
   height="20"
   role="img"
   aria-label="grown"
@@ -603,7 +603,7 @@ exports['The badge generator "flat-square" template badge generation should matc
   <title>grown</title>
   <g shape-rendering="crispEdges">
     <rect width="0" height="20" fill="#b3e" />
-    <rect x="0" width="45" height="20" fill="#b3e" />
+    <rect x="0" width="43" height="20" fill="#b3e" />
   </g>
   <g
     fill="#fff"
@@ -612,7 +612,7 @@ exports['The badge generator "flat-square" template badge generation should matc
     text-rendering="geometricPrecision"
     font-size="110"
   >
-    <text x="225" y="140" textLength="350" transform="scale(.1)">grown</text>
+    <text x="215" y="140" textLength="350" transform="scale(.1)">grown</text>
   </g>
 </svg>
 
@@ -685,10 +685,10 @@ exports['The badge generator "flat-square" template badge generation should matc
 `
 
 exports['The badge generator "flat-square" template badge generation should match snapshots: message/label, with links 1'] = `
-<svg xmlns="http://www.w3.org/2000/svg" width="90" height="20">
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="20">
   <g shape-rendering="crispEdges">
-    <rect width="45" height="20" fill="#0f0" />
-    <rect x="45" width="45" height="20" fill="#b3e" />
+    <rect width="43" height="20" fill="#0f0" />
+    <rect x="43" width="43" height="20" fill="#b3e" />
   </g>
   <g
     fill="#fff"
@@ -698,12 +698,12 @@ exports['The badge generator "flat-square" template badge generation should matc
     font-size="110"
   >
     <a target="_blank" href="https://shields.io/">
-      <rect width="45" x="0" height="20" fill="rgba(0,0,0,0)" />
-      <text x="235" y="140" textLength="350" transform="scale(.1)">cactus</text>
+      <rect width="43" x="0" height="20" fill="rgba(0,0,0,0)" />
+      <text x="215" y="140" textLength="350" transform="scale(.1)">cactus</text>
     </a>
     <a target="_blank" href="https://www.google.co.uk/">
-      <rect width="45" x="45" height="20" fill="rgba(0,0,0,0)" />
-      <text x="665" y="140" textLength="350" transform="scale(.1)">grown</text>
+      <rect width="43" x="43" height="20" fill="rgba(0,0,0,0)" />
+      <text x="645" y="140" textLength="350" transform="scale(.1)">grown</text>
     </a>
   </g>
 </svg>
@@ -713,15 +713,15 @@ exports['The badge generator "flat-square" template badge generation should matc
 exports['The badge generator "flat-square" template badge generation should match snapshots: black text when the label color is light 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="20"
   role="img"
   aria-label="cactus: grown"
 >
   <title>cactus: grown</title>
   <g shape-rendering="crispEdges">
-    <rect width="45" height="20" fill="#f3f3f3" />
-    <rect x="45" width="45" height="20" fill="#000" />
+    <rect width="43" height="20" fill="#f3f3f3" />
+    <rect x="43" width="43" height="20" fill="#000" />
   </g>
   <g
     fill="#fff"
@@ -730,10 +730,10 @@ exports['The badge generator "flat-square" template badge generation should matc
     text-rendering="geometricPrecision"
     font-size="110"
   >
-    <text x="235" y="140" textLength="350" transform="scale(.1)" fill="#333">
+    <text x="215" y="140" textLength="350" transform="scale(.1)" fill="#333">
       cactus
     </text>
-    <text x="665" y="140" textLength="350" transform="scale(.1)">grown</text>
+    <text x="645" y="140" textLength="350" transform="scale(.1)">grown</text>
   </g>
 </svg>
 
@@ -742,15 +742,15 @@ exports['The badge generator "flat-square" template badge generation should matc
 exports['The badge generator "flat-square" template badge generation should match snapshots: black text when the message color is light 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="20"
   role="img"
   aria-label="cactus: grown"
 >
   <title>cactus: grown</title>
   <g shape-rendering="crispEdges">
-    <rect width="45" height="20" fill="#000" />
-    <rect x="45" width="45" height="20" fill="#e2ffe1" />
+    <rect width="43" height="20" fill="#000" />
+    <rect x="43" width="43" height="20" fill="#e2ffe1" />
   </g>
   <g
     fill="#fff"
@@ -759,8 +759,8 @@ exports['The badge generator "flat-square" template badge generation should matc
     text-rendering="geometricPrecision"
     font-size="110"
   >
-    <text x="235" y="140" textLength="350" transform="scale(.1)">cactus</text>
-    <text x="665" y="140" textLength="350" transform="scale(.1)" fill="#333">
+    <text x="215" y="140" textLength="350" transform="scale(.1)">cactus</text>
+    <text x="645" y="140" textLength="350" transform="scale(.1)" fill="#333">
       grown
     </text>
   </g>
@@ -771,7 +771,7 @@ exports['The badge generator "flat-square" template badge generation should matc
 exports['The badge generator "plastic" template badge generation should match snapshots: message/label, no logo 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="18"
   role="img"
   aria-label="cactus: grown"
@@ -784,11 +784,11 @@ exports['The badge generator "plastic" template badge generation should match sn
     <stop offset=".9" stop-color="#000" stop-opacity=".3" />
     <stop offset="1" stop-color="#000" stop-opacity=".5" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="18" rx="4" /></clipPath>
+  <clipPath id="r"><rect width="86" height="18" rx="4" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="18" fill="#0f0" />
-    <rect x="45" width="45" height="18" fill="#b3e" />
-    <rect width="90" height="18" fill="url(#s)" />
+    <rect width="43" height="18" fill="#0f0" />
+    <rect x="43" width="43" height="18" fill="#b3e" />
+    <rect width="86" height="18" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -800,7 +800,7 @@ exports['The badge generator "plastic" template badge generation should match sn
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="235"
+          x="215"
           y="140"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -808,14 +808,14 @@ exports['The badge generator "plastic" template badge generation should match sn
         >
           cactus
         </text>
-        <text x="235" y="140" fill-opacity=".3" textLength="350">cactus</text>
+        <text x="215" y="140" fill-opacity=".3" textLength="350">cactus</text>
       </g>
-      <text x="235" y="130" textLength="350">cactus</text>
+      <text x="215" y="130" textLength="350">cactus</text>
     </g>
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="665"
+          x="645"
           y="140"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -823,9 +823,9 @@ exports['The badge generator "plastic" template badge generation should match sn
         >
           grown
         </text>
-        <text x="665" y="140" fill-opacity=".3" textLength="350">grown</text>
+        <text x="645" y="140" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="665" y="130" textLength="350">grown</text>
+      <text x="645" y="130" textLength="350">grown</text>
     </g>
   </g>
 </svg>
@@ -906,7 +906,7 @@ exports['The badge generator "plastic" template badge generation should match sn
 exports['The badge generator "plastic" template badge generation should match snapshots: message only, no logo 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="45"
+  width="43"
   height="18"
   role="img"
   aria-label="grown"
@@ -919,11 +919,11 @@ exports['The badge generator "plastic" template badge generation should match sn
     <stop offset=".9" stop-color="#000" stop-opacity=".3" />
     <stop offset="1" stop-color="#000" stop-opacity=".5" />
   </linearGradient>
-  <clipPath id="r"><rect width="45" height="18" rx="4" /></clipPath>
+  <clipPath id="r"><rect width="43" height="18" rx="4" /></clipPath>
   <g clip-path="url(#r)">
     <rect width="0" height="18" fill="#b3e" />
-    <rect x="0" width="45" height="18" fill="#b3e" />
-    <rect width="45" height="18" fill="url(#s)" />
+    <rect x="0" width="43" height="18" fill="#b3e" />
+    <rect width="43" height="18" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -935,7 +935,7 @@ exports['The badge generator "plastic" template badge generation should match sn
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="225"
+          x="215"
           y="140"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -943,9 +943,9 @@ exports['The badge generator "plastic" template badge generation should match sn
         >
           grown
         </text>
-        <text x="225" y="140" fill-opacity=".3" textLength="350">grown</text>
+        <text x="215" y="140" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="225" y="130" textLength="350">grown</text>
+      <text x="215" y="130" textLength="350">grown</text>
     </g>
   </g>
 </svg>
@@ -1065,7 +1065,7 @@ exports['The badge generator "plastic" template badge generation should match sn
 `
 
 exports['The badge generator "plastic" template badge generation should match snapshots: message/label, with links 1'] = `
-<svg xmlns="http://www.w3.org/2000/svg" width="90" height="18">
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="18">
   <filter id="blur"><feGaussianBlur stdDeviation="16" /></filter>
   <linearGradient id="s" x2="0" y2="100%">
     <stop offset="0" stop-color="#fff" stop-opacity=".7" />
@@ -1073,11 +1073,11 @@ exports['The badge generator "plastic" template badge generation should match sn
     <stop offset=".9" stop-color="#000" stop-opacity=".3" />
     <stop offset="1" stop-color="#000" stop-opacity=".5" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="18" rx="4" /></clipPath>
+  <clipPath id="r"><rect width="86" height="18" rx="4" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="18" fill="#0f0" />
-    <rect x="45" width="45" height="18" fill="#b3e" />
-    <rect width="90" height="18" fill="url(#s)" />
+    <rect width="43" height="18" fill="#0f0" />
+    <rect x="43" width="43" height="18" fill="#b3e" />
+    <rect width="86" height="18" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -1087,11 +1087,11 @@ exports['The badge generator "plastic" template badge generation should match sn
     font-size="110"
   >
     <a target="_blank" href="https://shields.io/">
-      <rect width="45" x="0" height="18" fill="rgba(0,0,0,0)" />
+      <rect width="43" x="0" height="18" fill="rgba(0,0,0,0)" />
       <g transform="scale(.1)">
         <g aria-hidden="true" fill="#010101">
           <text
-            x="235"
+            x="215"
             y="140"
             fill-opacity=".8"
             filter="url(#blur)"
@@ -1099,17 +1099,17 @@ exports['The badge generator "plastic" template badge generation should match sn
           >
             cactus
           </text>
-          <text x="235" y="140" fill-opacity=".3" textLength="350">cactus</text>
+          <text x="215" y="140" fill-opacity=".3" textLength="350">cactus</text>
         </g>
-        <text x="235" y="130" textLength="350">cactus</text>
+        <text x="215" y="130" textLength="350">cactus</text>
       </g>
     </a>
     <a target="_blank" href="https://www.google.co.uk/">
-      <rect width="45" x="45" height="18" fill="rgba(0,0,0,0)" />
+      <rect width="43" x="43" height="18" fill="rgba(0,0,0,0)" />
       <g transform="scale(.1)">
         <g aria-hidden="true" fill="#010101">
           <text
-            x="665"
+            x="645"
             y="140"
             fill-opacity=".8"
             filter="url(#blur)"
@@ -1117,9 +1117,9 @@ exports['The badge generator "plastic" template badge generation should match sn
           >
             grown
           </text>
-          <text x="665" y="140" fill-opacity=".3" textLength="350">grown</text>
+          <text x="645" y="140" fill-opacity=".3" textLength="350">grown</text>
         </g>
-        <text x="665" y="130" textLength="350">grown</text>
+        <text x="645" y="130" textLength="350">grown</text>
       </g>
     </a>
   </g>
@@ -1130,7 +1130,7 @@ exports['The badge generator "plastic" template badge generation should match sn
 exports['The badge generator "plastic" template badge generation should match snapshots: black text when the label color is light 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="18"
   role="img"
   aria-label="cactus: grown"
@@ -1143,11 +1143,11 @@ exports['The badge generator "plastic" template badge generation should match sn
     <stop offset=".9" stop-color="#000" stop-opacity=".3" />
     <stop offset="1" stop-color="#000" stop-opacity=".5" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="18" rx="4" /></clipPath>
+  <clipPath id="r"><rect width="86" height="18" rx="4" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="18" fill="#f3f3f3" />
-    <rect x="45" width="45" height="18" fill="#000" />
-    <rect width="90" height="18" fill="url(#s)" />
+    <rect width="43" height="18" fill="#f3f3f3" />
+    <rect x="43" width="43" height="18" fill="#000" />
+    <rect width="86" height="18" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -1159,7 +1159,7 @@ exports['The badge generator "plastic" template badge generation should match sn
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#ccc">
         <text
-          x="235"
+          x="215"
           y="140"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -1167,14 +1167,14 @@ exports['The badge generator "plastic" template badge generation should match sn
         >
           cactus
         </text>
-        <text x="235" y="140" fill-opacity=".3" textLength="350">cactus</text>
+        <text x="215" y="140" fill-opacity=".3" textLength="350">cactus</text>
       </g>
-      <text x="235" y="130" textLength="350" fill="#333">cactus</text>
+      <text x="215" y="130" textLength="350" fill="#333">cactus</text>
     </g>
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="665"
+          x="645"
           y="140"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -1182,9 +1182,9 @@ exports['The badge generator "plastic" template badge generation should match sn
         >
           grown
         </text>
-        <text x="665" y="140" fill-opacity=".3" textLength="350">grown</text>
+        <text x="645" y="140" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="665" y="130" textLength="350">grown</text>
+      <text x="645" y="130" textLength="350">grown</text>
     </g>
   </g>
 </svg>
@@ -1194,7 +1194,7 @@ exports['The badge generator "plastic" template badge generation should match sn
 exports['The badge generator "plastic" template badge generation should match snapshots: black text when the message color is light 1'] = `
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  width="90"
+  width="86"
   height="18"
   role="img"
   aria-label="cactus: grown"
@@ -1207,11 +1207,11 @@ exports['The badge generator "plastic" template badge generation should match sn
     <stop offset=".9" stop-color="#000" stop-opacity=".3" />
     <stop offset="1" stop-color="#000" stop-opacity=".5" />
   </linearGradient>
-  <clipPath id="r"><rect width="90" height="18" rx="4" /></clipPath>
+  <clipPath id="r"><rect width="86" height="18" rx="4" /></clipPath>
   <g clip-path="url(#r)">
-    <rect width="45" height="18" fill="#000" />
-    <rect x="45" width="45" height="18" fill="#e2ffe1" />
-    <rect width="90" height="18" fill="url(#s)" />
+    <rect width="43" height="18" fill="#000" />
+    <rect x="43" width="43" height="18" fill="#e2ffe1" />
+    <rect width="86" height="18" fill="url(#s)" />
   </g>
   <g
     fill="#fff"
@@ -1223,7 +1223,7 @@ exports['The badge generator "plastic" template badge generation should match sn
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#010101">
         <text
-          x="235"
+          x="215"
           y="140"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -1231,14 +1231,14 @@ exports['The badge generator "plastic" template badge generation should match sn
         >
           cactus
         </text>
-        <text x="235" y="140" fill-opacity=".3" textLength="350">cactus</text>
+        <text x="215" y="140" fill-opacity=".3" textLength="350">cactus</text>
       </g>
-      <text x="235" y="130" textLength="350">cactus</text>
+      <text x="215" y="130" textLength="350">cactus</text>
     </g>
     <g transform="scale(.1)">
       <g aria-hidden="true" fill="#ccc">
         <text
-          x="665"
+          x="645"
           y="140"
           fill-opacity=".8"
           filter="url(#blur)"
@@ -1246,9 +1246,9 @@ exports['The badge generator "plastic" template badge generation should match sn
         >
           grown
         </text>
-        <text x="665" y="140" fill-opacity=".3" textLength="350">grown</text>
+        <text x="645" y="140" fill-opacity=".3" textLength="350">grown</text>
       </g>
-      <text x="665" y="130" textLength="350" fill="#333">grown</text>
+      <text x="645" y="130" textLength="350" fill="#333">grown</text>
     </g>
   </g>
 </svg>

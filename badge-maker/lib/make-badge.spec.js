@@ -152,7 +152,35 @@ describe('The badge generator', function () {
         .documentElement
     }
 
+    for (const style of ['flat', 'flat-square', 'plastic']) {
+      it(`centers each text run with equal padding in ${style}`, function () {
+        for (const label of ['', 'build']) {
+          const svg = render({ style, label, message: 'M' })
+          const [background] = svg.getElementsByTagName('g')
+          const [left, right] = background.getElementsByTagName('rect')
+          const texts = svg.getElementsByTagName('text')
+          expect(texts.length).to.be.at.least(label ? 2 : 1)
+          for (const text of texts) {
+            const rect = text.textContent === label ? left : right
+            // Text is scaled down by a factor of ten in the SVG.
+            const center = Number(text.getAttribute('x')) / 10
+            const width = Number(text.getAttribute('textLength')) / 10
+            const x = Number(rect.getAttribute('x'))
+            expect(center - width / 2 - x).to.equal(4)
+            expect(Number(rect.getAttribute('width'))).to.equal(width + 8)
+          }
+        }
+      })
+    }
+
     for (const style of ['flat', 'flat-square', 'plastic', 'for-the-badge']) {
+      it(`ignores labelColor when a ${style} badge has only a message`, function () {
+        const options = { style, label: '', message: 'M', links }
+        expect(makeBadge({ ...options, labelColor: 'blue' })).to.equal(
+          makeBadge(options),
+        )
+      })
+
       it(`centers the logo on a logo-only ${style} badge`, function () {
         const logoWidth = 21.5
         for (const labelColor of [undefined, '#abc']) {
