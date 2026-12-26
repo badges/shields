@@ -38,6 +38,10 @@ t.create('Missing label')
   .get('/badge/-message-blue.json')
   .expectBadge({ label: '', message: 'message', color: 'blue' })
 
+t.create('No label & no message')
+  .get('/badge/--blue.json')
+  .expectBadge({ label: '', message: '', color: 'blue' })
+
 t.create('Case is preserved')
   .get('/badge/LiCeNsE-mIt-blue.json')
   .expectBadge({ label: 'LiCeNsE', message: 'mIt', color: 'blue' })
