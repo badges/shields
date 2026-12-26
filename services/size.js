@@ -19,7 +19,7 @@ import byteSize from 'byte-size'
 function renderSizeBadge(bytes, units, label = 'size') {
   return {
     label,
-    message: byteSize(bytes, { units }).toString(),
+    message: byteSize(bytes, { units }).toString().replace(/,/g, ''),
     color: 'blue',
   }
 }
