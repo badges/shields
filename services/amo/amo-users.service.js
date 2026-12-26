@@ -1,17 +1,21 @@
 import { renderDownloadsBadge } from '../downloads.js'
-import { pathParams } from '../index.js'
-import { BaseAmoService, description } from './amo-base.js'
+import {
+  BaseAmoService,
+  parameters,
+  queryParamSchema,
+  description,
+} from './amo-base.js'
 
 export default class AmoUsers extends BaseAmoService {
   static category = 'downloads'
-  static route = { base: 'amo/users', pattern: ':addonId' }
+  static route = { base: 'amo/users', pattern: ':addonId', queryParamSchema }
 
   static openApi = {
     '/amo/users/{addonId}': {
       get: {
         summary: 'Mozilla Add-on Users',
         description,
-        parameters: pathParams({ name: 'addonId', example: 'dustman' }),
+        parameters,
       },
     },
   }
@@ -24,8 +28,8 @@ export default class AmoUsers extends BaseAmoService {
     return renderDownloadsBadge({ downloads, colorOverride: 'blue' })
   }
 
-  async handle({ addonId }) {
-    const data = await this.fetch({ addonId })
+  async handle({ addonId }, { registry }) {
+    const data = await this.fetch({ addonId, registry })
     return this.constructor.render({ users: data.average_daily_users })
   }
 }
