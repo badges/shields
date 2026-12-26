@@ -36,7 +36,7 @@ export default class JenkinsPluginVersion extends BaseService {
         Object.keys(json.plugins).reduce((previous, current) => {
           previous[current] = json.plugins[current].version
           return previous
-        }, {}),
+        }, Object.create(null)),
     })
   }
 

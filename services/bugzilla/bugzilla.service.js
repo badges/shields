@@ -74,7 +74,7 @@ export default class Bugzilla extends BaseJsonService {
       'works for me': 'yellowgreen',
       incomplete: 'red',
     }
-    if (displayStatus in colorMap) {
+    if (Object.hasOwn(colorMap, displayStatus)) {
       return colorMap[displayStatus]
     }
     return 'lightgrey'

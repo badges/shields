@@ -69,10 +69,10 @@ export default class VpmVersion extends BaseJsonService {
     { repository_url: repositoryUrl, include_prereleases: prereleases },
   ) {
     const data = await this.fetch({ repositoryUrl })
-    const pkg = data.packages[packageId]
-    if (pkg === undefined)
+    if (!Object.hasOwn(data.packages, packageId)) {
       throw new NotFound({ prettyMessage: 'package not found' })
-    const versions = Object.keys(pkg.versions)
+    }
+    const versions = Object.keys(data.packages[packageId].versions)
     const version = latest(versions, { pre: prereleases !== undefined })
 
     return renderVersionBadge({ version })

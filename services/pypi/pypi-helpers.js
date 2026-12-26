@@ -80,7 +80,9 @@ function getLicenses(packageData) {
     }
     let licenses = parseClassifiers(packageData, /^License :: (.+)$/, true)
       .map(classifier =>
-        classifier in spdxAliases ? spdxAliases[classifier] : classifier,
+        Object.hasOwn(spdxAliases, classifier)
+          ? spdxAliases[classifier]
+          : classifier,
       )
       .map(classifier => classifier.split(' :: ').pop())
       .map(license => license.replace(' License', ''))

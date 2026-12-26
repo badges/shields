@@ -33,7 +33,7 @@ export default class AppVeyorJobBuild extends AppVeyorBase {
   }
 
   transform({ data, jobName }) {
-    if (!('build' in data)) {
+    if (!Object.hasOwn(data, 'build')) {
       // this project exists but no builds have been run on it yet
       return { status: 'no builds found' }
     }

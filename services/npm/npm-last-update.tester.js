@@ -59,6 +59,18 @@ t.create('last updated date, with tag, invalid tag')
     message: 'tag not found',
   })
 
+t.create('last updated date, ignores inherited dist tags')
+  .get('/npm/constructor.json')
+  .intercept(nock =>
+    nock('https://registry.npmjs.org')
+      .get('/npm')
+      .reply(200, { 'dist-tags': {}, time: {} }),
+  )
+  .expectBadge({
+    label: 'last updated',
+    message: 'tag not found',
+  })
+
 t.create('last updated date, with tag, custom repository, valid package')
   .get('/verdaccio/latest.json?registry_uri=https://registry.npmjs.com')
   .expectBadge({
