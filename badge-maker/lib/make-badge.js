@@ -56,7 +56,6 @@ export default function makeBadge({
       logo,
       logoWidth,
       logoSize,
-      logoPadding: logo && label.length ? 3 : 0,
       color: toSvgColor(color),
       labelColor: toSvgColor(labelColor),
       idSuffix,
