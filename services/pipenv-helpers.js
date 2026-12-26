@@ -34,6 +34,38 @@ const isLockfile = Joi.object({
 }).required()
 
 /**
+ * Normalizes a Python package name as described in PEP 503: runs of `-`, `_`
+ * and `.` become a single `-` and the name is lowercased. Pipenv writes the
+ * package names in Pipfile.lock lowercased and with `_` replaced by `-`
+ * (e.g. `flask`, `jinja2`, `typed-ast`), while users often refer to a package
+ * by the name it is published under (e.g. `Flask`, `Jinja2`, `typed_ast`).
+ *
+ * @param {string} name - Package name
+ * @returns {string} Normalized package name
+ */
+function normalizePackageName(name) {
+  return name.replace(/[-_.]+/g, '-').toLowerCase()
+}
+
+/**
+ * Finds the name under which a package is stored in a lock file section.
+ * An exact match is preferred, otherwise names are compared after PEP 503
+ * normalization, which is how pip and pipenv compare them.
+ *
+ * @param {object} dependencies - Lock file section (`default` or `develop`)
+ * @param {string} wantedDependency - Name of the wanted dependency
+ * @returns {string|undefined} Name used in the lock file, if any
+ */
+function findDependencyName(dependencies, wantedDependency) {
+  const names = Object.keys(dependencies)
+  if (names.includes(wantedDependency)) {
+    return wantedDependency
+  }
+  const normalizedWanted = normalizePackageName(wantedDependency)
+  return names.find(name => normalizePackageName(name) === normalizedWanted)
+}
+
+/**
  * Determines the dependency version based on the dependency type.
  *
  * @param {object} attrs - Refer to individual attributes
@@ -59,13 +91,17 @@ function getDependencyVersion({
     throw Error(`Not very kind: ${kind}`)
   }
 
-  if (!(wantedDependency in dependenciesOfKind)) {
+  const dependencyName = findDependencyName(
+    dependenciesOfKind,
+    wantedDependency,
+  )
+  if (dependencyName === undefined) {
     throw new InvalidParameter({
       prettyMessage: `${kind} dependency not found`,
     })
   }
 
-  const { version, ref } = dependenciesOfKind[wantedDependency]
+  const { version, ref } = dependenciesOfKind[dependencyName]
 
   if (version) {
     // Strip the `==` which is always present.
