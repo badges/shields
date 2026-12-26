@@ -1,5 +1,6 @@
 import { test, given, forCases } from 'sazerac'
 import { expect } from 'chai'
+import { DOMParser } from '@xmldom/xmldom'
 import snapshot from 'snap-shot-it'
 import prettier from 'prettier'
 import makeBadge from './make-badge.js'
@@ -138,6 +139,90 @@ describe('The badge generator', function () {
           style: 'unknown_style',
         }),
       ).to.throw(Error, "Unknown badge style: 'unknown_style'")
+    })
+  })
+
+  describe('horizontal layout', function () {
+    const logo = 'data:image/svg+xml;base64,PHN2ZyB4bWxu'
+    const links = ['https://example.com/', 'https://other.example.com/']
+
+    function render(options) {
+      const svg = makeBadge(options)
+      return new DOMParser().parseFromString(svg, 'image/svg+xml')
+        .documentElement
+    }
+
+    for (const style of ['flat', 'flat-square', 'plastic', 'for-the-badge']) {
+      it(`centers the logo on a logo-only ${style} badge`, function () {
+        const logoWidth = 21.5
+        for (const labelColor of [undefined, '#abc']) {
+          const svg = render({
+            style,
+            label: '',
+            message: '',
+            logo,
+            logoWidth,
+            labelColor,
+            links,
+          })
+          const [image] = svg.getElementsByTagName('image')
+          const width = svg.getAttribute('width')
+          expect(Number(width)).to.equal(
+            2 * Number(image.getAttribute('x')) + logoWidth,
+          )
+          const [background] = svg.getElementsByTagName('g')
+          const rect = Array.from(background.getElementsByTagName('rect')).find(
+            rect => rect.getAttribute('fill') === (labelColor || '#4b0'),
+          )
+          expect(rect.getAttribute('width')).to.equal(width)
+          const anchors = svg.getElementsByTagName('a')
+          expect(anchors).to.have.length(1)
+          expect(anchors[0].getAttribute('href')).to.equal(
+            labelColor ? links[0] : links[1],
+          )
+          expect(anchors[0].firstChild.getAttribute('width')).to.equal(width)
+        }
+      })
+
+      it(`aligns link areas with the background sections in ${style}`, function () {
+        const svg = render({ style, label: 'M', message: 'M', logo, links })
+        const [background] = svg.getElementsByTagName('g')
+        const rects = background.getElementsByTagName('rect')
+        const anchors = svg.getElementsByTagName('a')
+        expect(anchors).to.have.length(2)
+        Array.from(anchors).forEach((anchor, i) => {
+          const [area] = anchor.getElementsByTagName('rect')
+          for (const attr of ['x', 'width']) {
+            expect(Number(area.getAttribute(attr))).to.equal(
+              Number(rects[i].getAttribute(attr)),
+            )
+          }
+        })
+      })
+    }
+
+    it('keeps the for-the-badge label width independent of its color', function () {
+      const options = { style: 'for-the-badge', label: 'M', message: 'M', logo }
+      const original = render(options)
+      const colored = render({ ...options, labelColor: '#abc' })
+      expect(colored.getAttribute('width')).to.equal(
+        original.getAttribute('width'),
+      )
+    })
+
+    it('fills the for-the-badge canvas when there is no label', function () {
+      for (const icon of [undefined, logo]) {
+        const svg = render({
+          style: 'for-the-badge',
+          label: '',
+          message: 'M',
+          logo: icon,
+        })
+        const [background] = svg.getElementsByTagName('rect')
+        expect(background.getAttribute('width')).to.equal(
+          svg.getAttribute('width'),
+        )
+      }
     })
   })
 

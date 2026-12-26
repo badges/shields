@@ -58,6 +58,21 @@ function shouldWrapBodyWithLink({ links }) {
   return hasLeftLink && !hasRightLink
 }
 
+// Link the entire section, including any logo, independently of text placement.
+function withLink(element, link, bounds) {
+  if (!link || !bounds.width) return element
+
+  const rect = new XmlElement({
+    name: 'rect',
+    attrs: { ...bounds, fill: 'rgba(0,0,0,0)' },
+  })
+  return new XmlElement({
+    name: 'a',
+    content: [rect, element],
+    attrs: { target: '_blank', href: link },
+  })
+}
+
 function getLogoElement({ logo, horizPadding, badgeHeight, logoWidth }) {
   const logoHeight = 14
   if (!logo) return ''
@@ -146,7 +161,7 @@ class Badge {
     }
     labelColor = hasLabel || hasLogo ? labelColor : color
 
-    const labelMargin = totalLogoWidth + 1
+    const labelTextMinX = horizPadding + totalLogoWidth + 1
     const labelWidth = label.length
       ? preferredWidthOf(label, { font: WIDTH_FONT })
       : 0
@@ -154,28 +169,29 @@ class Badge {
       ? labelWidth + 2 * horizPadding + totalLogoWidth
       : 0
 
-    const messageWidth = preferredWidthOf(message, { font: WIDTH_FONT })
-    let messageMargin = leftWidth - (message.length ? 1 : 0)
-    if (!hasLabel) {
-      if (hasLogo) {
-        messageMargin = messageMargin + totalLogoWidth + horizPadding
-      } else {
-        messageMargin = messageMargin + 1
-      }
-    }
-    let rightWidth = messageWidth + 2 * horizPadding
-    if (hasLogo) {
-      if (!hasLabel) {
-        rightWidth += totalLogoWidth + (message.length ? horizPadding : 1)
-      }
-      rightWidth -= 2 // Compensate for the extra padding
+    // Leave a pixel for the text's side bearing next to a logo or divider.
+    const textPadding = horizPadding - 1
+    const logoOnly = hasLogo && !label && !message
+    const messageWidth = logoOnly
+      ? 0
+      : preferredWidthOf(message, { font: WIDTH_FONT })
+    const messageLogoWidth = hasLogo && !hasLabel ? horizPadding + logoWidth : 0
+    const messageTextMinX =
+      leftWidth +
+      messageLogoWidth +
+      (hasLabel || hasLogo ? textPadding : horizPadding)
+    let rightWidth
+    if (logoOnly) {
+      rightWidth = hasLabel ? 0 : logoWidth + 2 * horizPadding
+    } else {
+      const messagePadding = hasLogo ? textPadding : horizPadding
+      rightWidth = messageLogoWidth + messageWidth + 2 * messagePadding
     }
 
     const width = leftWidth + rightWidth
 
-    this.horizPadding = horizPadding
-    this.labelMargin = labelMargin
-    this.messageMargin = messageMargin
+    this.labelTextMinX = labelTextMinX
+    this.messageTextMinX = messageTextMinX
     this.links = links
     this.labelWidth = labelWidth
     this.messageWidth = messageWidth
@@ -202,16 +218,14 @@ class Badge {
     return new this(params).render()
   }
 
-  getTextElement({ leftMargin, content, link, color, textWidth, linkWidth }) {
+  getTextElement({ textMinX, content, color, textWidth }) {
     if (!content.length) return ''
 
     const { textColor, shadowColor } = colorsForBackground(color)
-    const x =
-      FONT_SCALE_UP_FACTOR * (leftMargin + 0.5 * textWidth + this.horizPadding)
+    const x = FONT_SCALE_UP_FACTOR * (textMinX + 0.5 * textWidth)
     const y = 140 + this.constructor.verticalMargin
     const textLength = FONT_SCALE_UP_FACTOR * textWidth
 
-    let element
     if (this.constructor.shadow) {
       const text = new XmlElement({
         name: 'text',
@@ -240,13 +254,13 @@ class Badge {
         content: [shadowBlur, shadowText],
         attrs: { 'aria-hidden': 'true', fill: shadowColor },
       })
-      element = new XmlElement({
+      return new XmlElement({
         name: 'g',
         content: [shadowGroup, text],
         attrs: { transform: FONT_SCALE_DOWN_VALUE },
       })
     } else {
-      element = new XmlElement({
+      return new XmlElement({
         name: 'text',
         content: [content],
         attrs: withTextFill(
@@ -255,50 +269,34 @@ class Badge {
         ),
       })
     }
-
-    if (!link) {
-      return element
-    }
-
-    const rect = new XmlElement({
-      name: 'rect',
-      attrs: {
-        width: linkWidth,
-        x: leftMargin > 1 ? leftMargin + 1 : 0,
-        height: this.constructor.height,
-        fill: 'rgba(0,0,0,0)',
-      },
-    })
-    return new XmlElement({
-      name: 'a',
-      content: [rect, element],
-      attrs: { target: '_blank', href: link },
-    })
   }
 
   getLabelElement() {
-    const leftLink = this.links[0]
-    return this.getTextElement({
-      leftMargin: this.labelMargin,
+    const text = this.getTextElement({
+      textMinX: this.labelTextMinX,
       content: this.label,
-      link: !shouldWrapBodyWithLink({ links: this.links })
-        ? leftLink
-        : undefined,
       color: this.labelColor,
       textWidth: this.labelWidth,
-      linkWidth: this.leftWidth,
+    })
+    if (shouldWrapBodyWithLink({ links: this.links })) return text
+    return withLink(text, this.links[0], {
+      width: this.leftWidth,
+      x: 0,
+      height: this.constructor.height,
     })
   }
 
   getMessageElement() {
-    const rightLink = this.links[1]
-    return this.getTextElement({
-      leftMargin: this.messageMargin,
+    const text = this.getTextElement({
+      textMinX: this.messageTextMinX,
       content: this.message,
-      link: rightLink,
       color: this.color,
       textWidth: this.messageWidth,
-      linkWidth: this.rightWidth,
+    })
+    return withLink(text, this.links[1], {
+      width: this.rightWidth,
+      x: this.leftWidth,
+      height: this.constructor.height,
     })
   }
 
@@ -820,8 +818,6 @@ function forTheBadge({
   message = message.toUpperCase()
 
   const [leftLink, rightLink] = links
-  const { hasLeftLink, hasRightLink } = hasLinks({ links })
-
   const outLabelColor = labelColor || '#555'
 
   // Compute text width.
@@ -842,29 +838,24 @@ function forTheBadge({
     : 0
 
   // Compute horizontal layout.
-  // If a `labelColor` is set, the logo is always set against it, even when
-  // there is no label. When `needsLabelRect` is true, render a label rect and a
-  // message rect; when false, only a message rect.
+  // A logo belongs to the label if it has text or an explicit background.
   const hasLabel = Boolean(label.length)
-  const noText = !hasLabel && !message
   const needsLabelRect = hasLabel || (logo && labelColor)
-  let labelTextMinX = TEXT_MARGIN
-  let labelRectWidth = 2 * TEXT_MARGIN
-  let messageTextMinX = TEXT_MARGIN
-  let messageRectWidth = 2 * TEXT_MARGIN + messageTextWidth
-  if (logo) {
-    if (labelColor) labelRectWidth += logoWidth
-    labelTextMinX += logoWidth + LOGO_TEXT_GUTTER
-  }
-  if (needsLabelRect) {
-    if (hasLabel) labelRectWidth += labelTextMinX + labelTextWidth
-    messageTextMinX += labelRectWidth
-  } else {
-    if (logo) {
-      messageTextMinX += logoWidth + LOGO_TEXT_GUTTER
-      messageRectWidth += logoWidth + (noText ? 0 : LOGO_TEXT_GUTTER)
-    }
-  }
+  const logoOnly = logo && !hasLabel && !message
+  const textBesideLogo = needsLabelRect ? label : message
+  const totalLogoWidth = logo
+    ? logoWidth + (textBesideLogo ? LOGO_TEXT_GUTTER : 0)
+    : 0
+  const labelTextMinX = TEXT_MARGIN + totalLogoWidth
+  const labelRectWidth = needsLabelRect
+    ? labelTextMinX + labelTextWidth + TEXT_MARGIN
+    : 0
+  const messageLogoWidth = needsLabelRect ? 0 : totalLogoWidth
+  const messageTextMinX = labelRectWidth + TEXT_MARGIN + messageLogoWidth
+  const messageRectWidth =
+    needsLabelRect && logoOnly
+      ? 0
+      : 2 * TEXT_MARGIN + messageLogoWidth + messageTextWidth
 
   const logoElement = getLogoElement({
     logo,
@@ -876,7 +867,7 @@ function forTheBadge({
   function getLabelElement() {
     const { textColor } = colorsForBackground(outLabelColor)
     const midX = labelTextMinX + 0.5 * labelTextWidth
-    const text = new XmlElement({
+    return new XmlElement({
       name: 'text',
       content: [label],
       attrs: withTextFill(
@@ -889,33 +880,12 @@ function forTheBadge({
         textColor,
       ),
     })
-
-    if (hasLeftLink && !shouldWrapBodyWithLink({ links })) {
-      const rect = new XmlElement({
-        name: 'rect',
-        attrs: {
-          width: labelRectWidth,
-          height: BADGE_HEIGHT,
-          fill: 'rgba(0,0,0,0)',
-        },
-      })
-      return new XmlElement({
-        name: 'a',
-        content: [rect, text],
-        attrs: {
-          target: '_blank',
-          href: leftLink,
-        },
-      })
-    } else {
-      return text
-    }
   }
 
   function getMessageElement() {
     const { textColor } = colorsForBackground(color)
     const midX = messageTextMinX + 0.5 * messageTextWidth
-    const text = new XmlElement({
+    return new XmlElement({
       name: 'text',
       content: [message],
       attrs: withTextFill(
@@ -929,28 +899,6 @@ function forTheBadge({
         textColor,
       ),
     })
-
-    if (hasRightLink) {
-      const rect = new XmlElement({
-        name: 'rect',
-        attrs: {
-          width: messageRectWidth,
-          height: BADGE_HEIGHT,
-          x: labelRectWidth || 0,
-          fill: 'rgba(0,0,0,0)',
-        },
-      })
-      return new XmlElement({
-        name: 'a',
-        content: [rect, text],
-        attrs: {
-          target: '_blank',
-          href: rightLink,
-        },
-      })
-    } else {
-      return text
-    }
   }
 
   let backgroundContent
@@ -998,8 +946,16 @@ function forTheBadge({
     name: 'g',
     content: [
       logoElement,
-      hasLabel ? getLabelElement() : '',
-      getMessageElement(),
+      withLink(
+        hasLabel ? getLabelElement() : '',
+        shouldWrapBodyWithLink({ links }) ? undefined : leftLink,
+        { width: labelRectWidth, height: BADGE_HEIGHT },
+      ),
+      withLink(message ? getMessageElement() : '', rightLink, {
+        width: messageRectWidth,
+        height: BADGE_HEIGHT,
+        x: labelRectWidth,
+      }),
     ],
     attrs: {
       fill: DEFAULT_TEXT_FILL,
@@ -1014,7 +970,7 @@ function forTheBadge({
   return renderBadge(
     {
       links,
-      leftWidth: labelRectWidth || 0,
+      leftWidth: labelRectWidth,
       rightWidth: messageRectWidth,
       accessibleText: createAccessibleText({ label, message }),
       height: BADGE_HEIGHT,
