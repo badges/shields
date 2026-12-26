@@ -48,7 +48,7 @@
     "lodash.countby": "^4.6.0",
     "matcher": "^7.0.0",
     "mvncmp": "^1.0.0",
-    "node-pg-migrate": "^9.0.0",
+    "node-pg-migrate": "^9.0.1",
     "parse-link-header": "^2.0.0",
     "path-to-regexp": "^6.3.0",
     "pg": "^8.23.1",
