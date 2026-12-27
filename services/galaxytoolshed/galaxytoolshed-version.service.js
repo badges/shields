@@ -62,7 +62,7 @@ export class GalaxyToolshedVersion extends GalaxyToolshedService {
           },
           {
             name: 'requirement',
-            example: 'perl',
+            example: 'sra-tools',
           },
         ),
       },
