@@ -19,10 +19,10 @@ t.create('Data served')
     message: /^\d+(?: [KMGP]?B|(?:\.\d{1,2})? TB)\/month$/,
   })
 
-t.create('Unique IPs')
+t.create('Unique visitors')
   .skipWhen(noApiToken)
   .get('/unique-visitors.json')
-  .expectBadge({ label: 'shields.io unique IPs', message: count })
+  .expectBadge({ label: 'unique visitors', message: count })
 
 t.create('Unknown metric')
   .get('/unknown.json')

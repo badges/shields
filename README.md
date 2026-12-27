@@ -26,7 +26,7 @@
             alt="Requests to img.shields.io in the last 30 days"></a>
     <a href="https://shields.io/badges/shields-io-traffic">
         <img src="https://img.shields.io/shields/traffic/unique-visitors"
-            alt="Unique IPs across shields.io in the last 30 days"></a>
+            alt="Unique visitors across shields.io in the last 30 days"></a>
     <a href="https://shields.io/badges/shields-io-traffic">
         <img src="https://img.shields.io/shields/traffic/data-served"
             alt="Data served by img.shields.io in the last 30 days"></a>

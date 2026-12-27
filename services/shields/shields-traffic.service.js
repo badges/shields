@@ -31,7 +31,7 @@ export default class ShieldsTraffic extends BaseGraphqlService {
         summary: 'Shields.io Traffic',
         description: `Monthly traffic estimates from Cloudflare cover the last 30 complete UTC days.
 Requests and data served cover img.shields.io, including CDN cache hits.
-Unique IPs cover the entire shields.io zone and can include bots and proxies.`,
+Cloudflare estimates unique visitors by counting distinct IP addresses across the entire shields.io zone. This count can include bots and proxies.`,
         parameters: pathParams({
           name: 'metric',
           example: 'requests',
@@ -61,7 +61,7 @@ Unique IPs cover the entire shields.io zone and can include bots and proxies.`,
     }
     if (metric === 'unique-visitors') {
       return {
-        label: 'shields.io unique IPs',
+        label: 'unique visitors',
         message: `${formatCount(data.uniqueVisitors)}/month`,
       }
     }

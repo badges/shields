@@ -8,7 +8,7 @@ Shields.io is a non-profit project run by unpaid volunteers. Your donations pay 
 
 Many readers see cached copies of badges served by image proxies. The [traffic badges](/badges/shields-io-traffic) below show Cloudflare's estimates for the last 30 complete UTC days, including requests served from its cache.
 
-![Requests to img.shields.io](https://img.shields.io/shields/traffic/requests) ![Unique IPs across shields.io](https://img.shields.io/shields/traffic/unique-visitors) ![Data served by img.shields.io](https://img.shields.io/shields/traffic/data-served)
+![Requests to img.shields.io](https://img.shields.io/shields/traffic/requests) ![Unique visitors across shields.io](https://img.shields.io/shields/traffic/unique-visitors) ![Data served by img.shields.io](https://img.shields.io/shields/traffic/data-served)
 
 ## Donation tiers
 

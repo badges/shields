@@ -67,7 +67,7 @@ describe('Shields traffic badges', function () {
         color: 'blue',
       })
       expect(bytes).to.include('data served: 4.87 TB/month')
-      expect(visitors).to.include('shields.io unique IPs: 12.4 million/month')
+      expect(visitors).to.include('unique visitors: 12.4 million/month')
       expect(
         await got(`${base}/requests.json?label=hits&color=green`).json(),
       ).to.include({
@@ -104,7 +104,7 @@ describe('Shields traffic badges', function () {
     for (const [metric, label, message] of [
       ['requests', 'requests', '2.43 billion/month'],
       ['data-served', 'data served', '4.87 TB/month'],
-      ['unique-visitors', 'shields.io unique IPs', '12.4 million/month'],
+      ['unique-visitors', 'unique visitors', '12.4 million/month'],
     ]) {
       const { badge, requestFetcher } = await invoke({}, 200, {
         secrets: {},

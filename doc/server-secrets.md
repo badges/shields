@@ -86,7 +86,7 @@ These optional settings enable live data for the public `/shields/traffic/{metri
 
 Without a token, the badges display fixed example values in the same format as live data in all environments. The server logs a notice at startup. Once a token is set, both IDs are required and the badges never fall back to sample values on errors.
 
-The badges cover the last 30 complete UTC days. `requests` and `data-served` report estimated client requests and response bytes for `img.shields.io`, including cache hits. `unique-visitors` reports unique IP addresses across the entire zone, including bots and proxies.
+The badges cover the last 30 complete UTC days. `requests` and `data-served` report estimated client requests and response bytes for `img.shields.io`, including cache hits. `unique-visitors` estimates unique visitors by counting distinct IP addresses across the entire `shields.io` zone. This count can include bots and proxies.
 
 Each server instance fetches all three metrics on the first request after UTC midnight. If a refresh fails, the server can reuse the previous day's data and retry after five minutes.
 
