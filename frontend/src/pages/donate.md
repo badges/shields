@@ -4,11 +4,11 @@ You can donate to Shields.io via [OpenCollective](https://opencollective.com/shi
 
 ## How the money is spent
 
-Shields.io is a non-profit project run by unpaid volunteers. We use your donations to pay for our hosting costs.
+Shields.io is a non-profit project run by unpaid volunteers. Your donations pay for the servers and bandwidth that deliver badges to projects on GitHub, npm, PyPI, RubyGems and crates.io.
 
-Shields badges are everywhere. Shields badges appear on GitHub, NPM, PyPI, Ruby Gems, Rust Crates... If people build software there, shields badges are on it. Our userbase scales with the size of the software development community as a whole. This means we serve a lot of traffic. While the majority of image impressions are served from downstream proxies, we serve over 1.6 billion requests per month from our own infrastructure and transfer over 3Tb of outbound bandwidth each month.
+Many readers see cached copies of badges served by image proxies. The [traffic badges](/badges/shields-io-traffic) below show Cloudflare's estimates for the last 30 complete UTC days, including requests served from its cache.
 
-Those are big numbers, and servers cost money. So does bandwidth. We cover our hosting costs with donations from the community.
+![Requests to img.shields.io](https://img.shields.io/shields/traffic/requests) ![Unique IPs across shields.io](https://img.shields.io/shields/traffic/unique-visitors) ![Data served by img.shields.io](https://img.shields.io/shields/traffic/data-served)
 
 ## Donation tiers
 

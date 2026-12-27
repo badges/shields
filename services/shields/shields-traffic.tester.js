@@ -4,7 +4,7 @@ import ShieldsTraffic from './shields-traffic.service.js'
 
 export const t = await createServiceTester()
 const noApiToken = noToken(ShieldsTraffic)
-const count = /^\d+(?:\.\d+)?[KMBT]? \/ 30d$/
+const count = /^\d+(?:k|(?:\.\d{1,2})? (?:million|billion))?\/month$/
 
 t.create('Requests')
   .skipWhen(noApiToken)
@@ -16,7 +16,7 @@ t.create('Data served')
   .get('/data-served.json')
   .expectBadge({
     label: 'data served',
-    message: /^\d+(?:\.\d+)? [kMGTPE]?B \/ 30d$/,
+    message: /^\d+(?: [KMGP]?B|(?:\.\d{1,2})? TB)\/month$/,
   })
 
 t.create('Unique IPs')

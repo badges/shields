@@ -1,16 +1,19 @@
+import log from '../../core/server/log.js'
 import {
   BaseGraphqlService,
   ImproperlyConfigured,
   InvalidResponse,
   pathParams,
 } from '../index.js'
-import { renderSizeBadge } from '../size.js'
-import { query, schema, TrafficCache, transformJson } from './traffic.js'
-
-const count = new Intl.NumberFormat('en', {
-  notation: 'compact',
-  maximumSignificantDigits: 3,
-})
+import {
+  exampleTraffic,
+  formatBytes,
+  formatCount,
+  query,
+  schema,
+  TrafficCache,
+  transformJson,
+} from './traffic.js'
 
 export default class ShieldsTraffic extends BaseGraphqlService {
   static category = 'other'
@@ -20,14 +23,13 @@ export default class ShieldsTraffic extends BaseGraphqlService {
   static auth = {
     passKey: 'cloudflare_api_token',
     authorizedOrigins: ['https://api.cloudflare.com'],
-    isRequired: true,
   }
 
   static openApi = {
     '/shields/traffic/{metric}': {
       get: {
         summary: 'Shields.io Traffic',
-        description: `Cloudflare estimates for the last 30 complete UTC days.
+        description: `Monthly traffic estimates from Cloudflare cover the last 30 complete UTC days.
 Requests and data served cover img.shields.io, including CDN cache hits.
 Unique IPs cover the entire shields.io zone and can include bots and proxies.`,
         parameters: pathParams({
@@ -42,23 +44,30 @@ Unique IPs cover the entire shields.io zone and can include bots and proxies.`,
   static defaultBadgeData = { label: 'traffic', color: 'blue' }
 
   static register(context, config) {
+    if (!config.private.cloudflare_api_token) {
+      log.log(
+        'Shields traffic badges are using mock data because no Cloudflare token is configured.',
+      )
+    }
     super.register(context, { ...config, trafficCache: new TrafficCache() })
   }
 
   static render({ metric, data }) {
     if (metric === 'data-served') {
-      const badge = renderSizeBadge(data.dataServed, 'metric', 'data served')
-      return { ...badge, message: `${badge.message} / 30d` }
+      return {
+        label: 'data served',
+        message: `${formatBytes(data.dataServed)}/month`,
+      }
     }
     if (metric === 'unique-visitors') {
       return {
         label: 'shields.io unique IPs',
-        message: `${count.format(data.uniqueVisitors)} / 30d`,
+        message: `${formatCount(data.uniqueVisitors)}/month`,
       }
     }
     return {
       label: 'requests',
-      message: `${count.format(data.requests)} / 30d`,
+      message: `${formatCount(data.requests)}/month`,
     }
   }
 
@@ -103,6 +112,10 @@ Unique IPs cover the entire shields.io zone and can include bots and proxies.`,
   }
 
   async handle({ metric }) {
+    if (!this.authHelper.isConfigured) {
+      const badge = this.constructor.render({ metric, data: exampleTraffic })
+      return { ...badge, cacheSeconds: 0 }
+    }
     if (!this.accountTag || !this.zoneTag) {
       throw new ImproperlyConfigured({
         prettyMessage: 'credentials have not been configured',

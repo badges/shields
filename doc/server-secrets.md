@@ -78,11 +78,13 @@ Bitbucket badges use basic auth. Provide a username and password to give your se
 
 ### Cloudflare Analytics
 
-- `CLOUDFLARE_ACCOUNT_ID` (yml: `private.cloudflare_account_id`)
-- `CLOUDFLARE_ZONE_ID` (yml: `private.cloudflare_zone_id`)
-- `CLOUDFLARE_API_TOKEN` (yml: `private.cloudflare_api_token`)
+- `CLOUDFLARE_SHIELDS_TRAFFIC_ACCOUNT_ID` (yml: `private.cloudflare_account_id`)
+- `CLOUDFLARE_SHIELDS_TRAFFIC_ZONE_ID` (yml: `private.cloudflare_zone_id`)
+- `CLOUDFLARE_SHIELDS_TRAFFIC_API_TOKEN` (yml: `private.cloudflare_api_token`)
 
-These optional settings enable the public `/shields/traffic/{metric}` badges. Configure them only for the Shields.io deployment, with a read-only analytics token for the account and zone. They are independent of `REQUIRE_CLOUDFLARE`.
+These optional settings enable live data for the public `/shields/traffic/{metric}` badges. Configure them only for the Shields.io deployment, with a read-only analytics token for the account and zone. They are independent of `REQUIRE_CLOUDFLARE`.
+
+Without a token, the badges display fixed example values in the same format as live data in all environments. The server logs a notice at startup. Once a token is set, both IDs are required and the badges never fall back to sample values on errors.
 
 The badges cover the last 30 complete UTC days. `requests` and `data-served` report estimated client requests and response bytes for `img.shields.io`, including cache hits. `unique-visitors` reports unique IP addresses across the entire zone, including bots and proxies.
 

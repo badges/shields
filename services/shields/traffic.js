@@ -6,6 +6,41 @@ import { nonNegativeInteger } from '../validators.js'
 const day = 24 * 60 * 60 * 1000
 const retryDelay = 5 * 60 * 1000
 
+export const exampleTraffic = {
+  requests: 2_430_000_000,
+  dataServed: 4_870_000_000_000,
+  uniqueVisitors: 12_400_000,
+}
+
+// Match Simple Icons CDN's monthly traffic badges.
+const significantDigits = new Intl.NumberFormat('en', {
+  maximumSignificantDigits: 3,
+  roundingMode: 'trunc',
+  useGrouping: false,
+})
+
+export function formatCount(value) {
+  if (value >= 1_000_000_000) {
+    return `${significantDigits.format(value / 1_000_000_000)} billion`
+  }
+  if (value >= 1_000_000) {
+    return `${significantDigits.format(value / 1_000_000)} million`
+  }
+  return value >= 1000 ? `${Math.round(value / 1000)}k` : String(value)
+}
+
+const byteUnits = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
+
+export function formatBytes(bytes) {
+  if (bytes < 1000) {
+    return `${bytes} B`
+  }
+  const index = byteUnits.findLastIndex((_, i) => bytes >= 1000 ** i)
+  const unit = byteUnits[index]
+  const value = bytes / 1000 ** index
+  return `${Number(value.toFixed(unit === 'TB' ? 2 : 0))} ${unit}`
+}
+
 // The unique IP rollup covers the whole zone. Do not sum daily uniques.
 export const query = gql`
   query ShieldsTraffic(
