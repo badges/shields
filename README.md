@@ -20,9 +20,19 @@
     <a href="https://discord.gg/HjJCwm5">
         <img src="https://img.shields.io/discord/308323056592486420?logo=discord&logoColor=white"
             alt="Chat on Discord"></a>
+    <br />
+    <a href="https://shields.io/badges/shields-io-traffic">
+        <img src="https://img.shields.io/shields/traffic/requests"
+            alt="Requests to img.shields.io in the last 30 days"></a>
+    <a href="https://shields.io/badges/shields-io-traffic">
+        <img src="https://img.shields.io/shields/traffic/unique-visitors"
+            alt="Unique visitors across shields.io in the last 30 days"></a>
+    <a href="https://shields.io/badges/shields-io-traffic">
+        <img src="https://img.shields.io/shields/traffic/data-served"
+            alt="Data served by img.shields.io in the last 30 days"></a>
 </p>
 
-This is home to [Shields.io][shields.io], a service for concise, consistent, and legible badges in SVG and raster format, which can easily be included in GitHub readmes or any other web page. The service supports dozens of continuous integration services, package registries, distributions, app stores, social networks, code coverage services, and code analysis services. Every month it serves over 1.6 billion images and is used by some of the world's most popular open-source projects, [VS Code][vscode], [Vue.js][vue] and [Bootstrap][bootstrap] to name a few.
+This is home to [Shields.io][shields.io], a service for concise, consistent, and legible badges in SVG and raster format, which can easily be included in GitHub readmes or any other web page. The service supports dozens of continuous integration services, package registries, distributions, app stores, social networks, code coverage services, and code analysis services. Popular open-source projects including [VS Code][vscode], [Vue.js][vue] and [Bootstrap][bootstrap] use Shields.io.
 
 [vscode]: https://github.com/Microsoft/vscode
 [vue]: https://github.com/vuejs/vue

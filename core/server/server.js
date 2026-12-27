@@ -167,6 +167,9 @@ const publicConfigSchema = Joi.object({
 
 const privateConfigSchema = Joi.object({
   azure_devops_token: Joi.string(),
+  cloudflare_account_id: Joi.string(),
+  cloudflare_zone_id: Joi.string(),
+  cloudflare_api_token: Joi.string(),
   curseforge_api_key: Joi.string(),
   discord_bot_token: Joi.string(),
   dockerhub_username: Joi.string(),
