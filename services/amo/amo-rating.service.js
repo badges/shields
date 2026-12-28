@@ -1,11 +1,15 @@
 import { starRating } from '../text-formatters.js'
 import { floorCount as floorCountColor } from '../color-formatters.js'
-import { pathParams } from '../index.js'
-import { BaseAmoService, description } from './amo-base.js'
+import {
+  BaseAmoService,
+  parameters,
+  queryParamSchema,
+  description,
+} from './amo-base.js'
 
 export default class AmoRating extends BaseAmoService {
   static category = 'rating'
-  static route = { base: 'amo', pattern: ':format/:addonId' }
+  static route = { base: 'amo', pattern: ':format/:addonId', queryParamSchema }
   static routeEnum = ['stars', 'rating']
 
   static openApi = {
@@ -13,14 +17,14 @@ export default class AmoRating extends BaseAmoService {
       get: {
         summary: 'Mozilla Add-on Rating',
         description,
-        parameters: pathParams({ name: 'addonId', example: 'dustman' }),
+        parameters,
       },
     },
     '/amo/stars/{addonId}': {
       get: {
         summary: 'Mozilla Add-on Stars',
         description,
-        parameters: pathParams({ name: 'addonId', example: 'dustman' }),
+        parameters,
       },
     },
   }
@@ -38,8 +42,8 @@ export default class AmoRating extends BaseAmoService {
     }
   }
 
-  async handle({ format, addonId }) {
-    const data = await this.fetch({ addonId })
+  async handle({ format, addonId }, { registry }) {
+    const data = await this.fetch({ addonId, registry })
     return this.constructor.render({ format, rating: data.ratings.average })
   }
 }

@@ -17,3 +17,14 @@ t.create('Stars')
 t.create('Rating (not found)')
   .get('/rating/not-a-real-plugin.json')
   .expectBadge({ label: 'mozilla add-on', message: 'not found' })
+
+t.create('Thunderbird rating')
+  .get('/rating/quickfolders-tabbed-folders.json?registry=thunderbird')
+  .expectBadge({
+    label: 'rating',
+    message: Joi.string().regex(/^\d(\.\d)?\/5$/),
+  })
+
+t.create('Thunderbird stars')
+  .get('/stars/quickfolders-tabbed-folders.json?registry=thunderbird')
+  .expectBadge({ label: 'stars', message: isStarRating })

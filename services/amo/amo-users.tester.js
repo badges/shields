@@ -9,3 +9,7 @@ t.create('Users')
 t.create('Users (not found)')
   .get('/not-a-real-plugin.json')
   .expectBadge({ label: 'users', message: 'not found' })
+
+t.create('Thunderbird users')
+  .get('/quickfolders-tabbed-folders.json?registry=thunderbird')
+  .expectBadge({ label: 'users', message: isMetric })
