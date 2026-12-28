@@ -3,6 +3,10 @@ import badgeRenderers from './badge-renderers.js'
 import { stripXmlWhitespace } from './xml.js'
 import { DEFAULT_LOGO_HEIGHT } from './constants.js'
 
+function preserveRepeatedSpaces(str) {
+  return str.replace(/ {2,}/g, spaces => '\u00a0'.repeat(spaces.length))
+}
+
 /*
 note: makeBadge() is fairly thinly wrapped so if we are making changes here
 it is likely this will impact on the package's public interface in index.js
@@ -40,6 +44,12 @@ export default function makeBadge({
       idSuffix,
     })
   }
+
+  // SVG text collapses runs of ordinary spaces, but badge widths are
+  // computed with every space counted, so the text gets stretched (#6510).
+  // Non-breaking spaces have the same width and are not collapsed.
+  label = preserveRepeatedSpaces(label)
+  message = preserveRepeatedSpaces(message)
 
   const render = badgeRenderers[style]
   if (!render) {
