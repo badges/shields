@@ -49,7 +49,7 @@ export default class BaseGalaxyToolshedService extends BaseJsonService {
     return this.fetchRepositoryRevisionInstallInfoSchema({
       repository,
       owner,
-      changesetRevision: changesetRevisions[0],
+      changesetRevision: changesetRevisions.at(-1),
     })
   }
 }
