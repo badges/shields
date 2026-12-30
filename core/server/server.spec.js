@@ -511,6 +511,15 @@ describe('The server', function () {
       ])
     })
 
+    it('ignores retired Libraries.io tokens in existing configurations', function () {
+      const customConfig = config.util.toObject()
+      customConfig.private.librariesio_tokens = ['old-token']
+
+      expect(new Server(customConfig).config.private).not.to.have.property(
+        'librariesio_tokens',
+      )
+    })
+
     it('should not require an ecosyste.ms contact email', function () {
       const customConfig = config.util.toObject()
       delete customConfig.private.ecosystems_contact_email

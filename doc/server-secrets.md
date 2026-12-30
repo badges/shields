@@ -112,6 +112,12 @@ The self-hosted Drone API [requires authentication][drone auth]. Log in to your 
 
 [drone auth]: https://0-8-0.docs.drone.io/api-authentication/
 
+### ecosyste.ms
+
+- `ECOSYSTEMS_CONTACT_EMAIL` (yml: `private.ecosystems_contact_email`)
+
+Set an operator contact email to use the [ecosyste.ms polite pool](https://docs.ecosyste.ms/docs/usage/authentication/#polite-pool). Shields includes the email in the User-Agent when requesting package data for Bower and ecosyste.ms badges. Without it, requests use the anonymous pool.
+
 ### GitHub
 
 - `GITHUB_URL` (yml: `public.services.github.baseUri`)
@@ -169,28 +175,6 @@ Provide a username and password to give your self-hosted Shields installation ac
 - `JIRA_PASS` (yml: `private.jira_pass`)
 
 Provide a username and password to give your self-hosted Shields installation access to a private JIRA instance.
-
-### Bower (ecosyste.ms)
-
-- `ECOSYSTEMS_CONTACT_EMAIL` (yml: `private.ecosystems_contact_email`)
-
-Set an operator contact email to use the [ecosyste.ms polite pool](https://docs.ecosyste.ms/docs/usage/authentication/#polite-pool). Shields sends the email in the User-Agent for Bower package requests. Without it, requests use the anonymous pool.
-
-### Libraries.io
-
-- `LIBRARIESIO_TOKENS` (yml: `private.librariesio_tokens`)
-
-Just like the `*_ORIGINS` type secrets, this value can accept a single token as a string, or a group of tokens provided as an array of strings. For example:
-
-```yaml
-private:
-  librariesio_tokens: my-token
-## Or
-private:
-  librariesio_tokens: [my-token some-other-token]
-```
-
-When using the environment variable with multiple tokens, be sure to use a space to separate the tokens, e.g. `LIBRARIESIO_TOKENS="my-token some-other-token"`
 
 ### Nexus
 

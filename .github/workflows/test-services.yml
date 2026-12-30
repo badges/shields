@@ -28,7 +28,6 @@ jobs:
           github-token: '${{ secrets.GH_PAT }}'
           curseforge-api-key: '${{ secrets.SERVICETESTS_CURSEFORGE_API_KEY }}'
           ecosystems-contact-email: '${{ secrets.ECOSYSTEMS_CONTACT_EMAIL }}'
-          librariesio-tokens: '${{ secrets.SERVICETESTS_LIBRARIESIO_TOKENS }}'
           obs-user: '${{ secrets.SERVICETESTS_OBS_USER }}'
           obs-pass: '${{ secrets.SERVICETESTS_OBS_PASS }}'
           pepy-key: '${{ secrets.SERVICETESTS_PEPY_KEY }}'
