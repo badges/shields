@@ -1,19 +1,35 @@
 import Joi from 'joi'
-import { queryParam } from '../index.js'
+import { NotFound, queryParams } from '../index.js'
 import { coveragePercentage } from '../color-formatters.js'
 import JenkinsBase from './jenkins-base.js'
 import {
   buildTreeParamQueryString,
   buildUrl,
-  queryParamSchema,
+  queryParamSchema as jobQueryParamSchema,
 } from './jenkins-common.js'
 
+const metricEnum = [
+  'line',
+  'branch',
+  'instruction',
+  'method',
+  'class',
+  'file',
+  'package',
+  'module',
+]
+
+const queryParamSchema = jobQueryParamSchema.keys({
+  metric: Joi.string()
+    .valid(...metricEnum)
+    .default('line'),
+})
+
+// A report only has the metrics which the coverage tool provides
 const schemaCoverage = Joi.object({
-  projectStatistics: Joi.object({
-    line: Joi.string()
-      .pattern(/\d+\.\d+%/)
-      .required(),
-  }).required(),
+  projectStatistics: Joi.object()
+    .pattern(Joi.valid(...metricEnum), Joi.string().pattern(/\d+\.\d+%/))
+    .required(),
 }).required()
 
 const description =
@@ -33,13 +49,19 @@ export default class JenkinsCoverage extends JenkinsBase {
       get: {
         summary: 'Jenkins Coverage',
         description,
-        parameters: [
-          queryParam({
+        parameters: queryParams(
+          {
             name: 'jobUrl',
             example: 'https://jenkins.mm12.xyz/jenkins/job/nmfu/job/master',
             required: true,
-          }),
-        ],
+          },
+          {
+            name: 'metric',
+            example: 'line',
+            description: 'Coverage metric to display. Defaults to `line`.',
+            schema: { type: 'string', enum: metricEnum },
+          },
+        ),
       },
     },
   }
@@ -53,23 +75,20 @@ export default class JenkinsCoverage extends JenkinsBase {
     }
   }
 
-  async handle(_routeParams, { jobUrl }) {
+  async handle(_routeParams, { jobUrl, metric }) {
     const json = await this.fetch({
       url: buildUrl({ jobUrl, plugin: 'coverage' }),
       schema: schemaCoverage,
-      searchParams: buildTreeParamQueryString('projectStatistics[line]'),
+      searchParams: buildTreeParamQueryString(`projectStatistics[${metric}]`),
       httpErrors: {
         404: 'job or coverage not found',
       },
     })
-    const lineCoverageStr = json.projectStatistics.line
-    const lineCoverage = lineCoverageStr.substring(
-      0,
-      lineCoverageStr.length - 1,
-    )
+    const coverage = json.projectStatistics[metric]
+    if (coverage === undefined) {
+      throw new NotFound({ prettyMessage: 'metric not found' })
+    }
 
-    return this.constructor.render({
-      coverage: Number.parseFloat(lineCoverage),
-    })
+    return this.constructor.render({ coverage: Number.parseFloat(coverage) })
   }
 }
