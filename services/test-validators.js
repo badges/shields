@@ -259,16 +259,6 @@ const isRelativeFormattedDate = Joi.alternatives().try(
 )
 
 /**
- * Validates a dependency state string, e.g. `up to date`, `3 out of date`,
- * or `2 deprecated`.
- *
- * @type {Joi.StringSchema}
- */
-const isDependencyState = withRegex(
-  /^(\d+ out of date|\d+ deprecated|up to date)$/,
-)
-
-/**
  * Creates a validator for test totals in the format
  * `<n> <passed>(, <n> <failed>)?(, <n> <skipped>)?`, e.g. `5 passed, 1 failed`.
  *
@@ -407,7 +397,6 @@ export {
   isIecFileSize,
   isFormattedDate,
   isRelativeFormattedDate,
-  isDependencyState,
   withRegex,
   isDefaultTestTotals,
   isDefaultCompactTestTotals,

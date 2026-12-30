@@ -12,10 +12,6 @@ inputs:
     description: 'Optional contact email for the ecosyste.ms polite pool'
     required: false
     default: ''
-  librariesio-tokens:
-    description: 'The SERVICETESTS_LIBRARIESIO_TOKENS secret'
-    required: false
-    default: ''
   obs-user:
     description: 'The SERVICETESTS_OBS_USER secret'
     required: false
@@ -73,7 +69,6 @@ runs:
         GH_TOKEN: '${{ inputs.github-token }}'
         CURSEFORGE_API_KEY: '${{ inputs.curseforge-api-key }}'
         ECOSYSTEMS_CONTACT_EMAIL: '${{ inputs.ecosystems-contact-email }}'
-        LIBRARIESIO_TOKENS: '${{ inputs.librariesio-tokens }}'
         OBS_USER: '${{ inputs.obs-user }}'
         OBS_PASS: '${{ inputs.obs-pass }}'
         PEPY_KEY: '${{ inputs.pepy-key }}'

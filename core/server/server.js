@@ -10,7 +10,6 @@ import Camp from '@shields_io/camp'
 import originalJoi from 'joi'
 import makeBadge from '../../badge-maker/lib/make-badge.js'
 import GithubConstellation from '../../services/github/github-constellation.js'
-import LibrariesIoConstellation from '../../services/librariesio/librariesio-constellation.js'
 import { loadServiceClasses } from '../base-service/loader.js'
 import { makeSend } from '../base-service/legacy-result-sender.js'
 import { handleRequest } from '../base-service/legacy-request-handler.js'
@@ -186,7 +185,8 @@ const privateConfigSchema = Joi.object({
   bitbucket_password: Joi.string(),
   bitbucket_server_username: Joi.string(),
   bitbucket_server_password: Joi.string(),
-  librariesio_tokens: Joi.arrayFromString().items(Joi.string()),
+  // Ignore retired credentials in existing self-hosted configurations.
+  librariesio_tokens: Joi.any().strip(),
   nexus_user: Joi.string(),
   nexus_pass: Joi.string(),
   npm_token: Joi.string(),
@@ -270,10 +270,6 @@ class Server {
     this.githubConstellation = new GithubConstellation({
       service: publicConfig.services.github,
       metricsIntervalSeconds: publicConfig.metrics.influx.intervalSeconds,
-      private: privateConfig,
-    })
-
-    this.librariesioConstellation = new LibrariesIoConstellation({
       private: privateConfig,
     })
 
@@ -474,8 +470,6 @@ class Server {
   async registerServices() {
     const { config, camp, metricInstance } = this
     const { apiProvider: githubApiProvider } = this.githubConstellation
-    const { apiProvider: librariesIoApiProvider } =
-      this.librariesioConstellation
     ;(await loadServiceClasses())
       .filter(
         ({ serviceFamily }) =>
@@ -488,7 +482,6 @@ class Server {
             camp,
             handleRequest,
             githubApiProvider,
-            librariesIoApiProvider,
             metricInstance,
           },
           {

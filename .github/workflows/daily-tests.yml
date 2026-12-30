@@ -51,7 +51,6 @@ jobs:
           GH_TOKEN: '${{ secrets.GH_PAT }}'
           CURSEFORGE_API_KEY: '${{ secrets.SERVICETESTS_CURSEFORGE_API_KEY }}'
           ECOSYSTEMS_CONTACT_EMAIL: '${{ secrets.ECOSYSTEMS_CONTACT_EMAIL }}'
-          LIBRARIESIO_TOKENS: '${{ secrets.SERVICETESTS_LIBRARIESIO_TOKENS }}'
           OBS_USER: '${{ secrets.SERVICETESTS_OBS_USER }}'
           OBS_PASS: '${{ secrets.SERVICETESTS_OBS_PASS }}'
           PEPY_KEY: '${{ secrets.SERVICETESTS_PEPY_KEY }}'

@@ -499,13 +499,7 @@ class BaseService {
   }
 
   static register(
-    {
-      camp,
-      handleRequest,
-      githubApiProvider,
-      librariesIoApiProvider,
-      metricInstance,
-    },
+    { camp, handleRequest, githubApiProvider, metricInstance },
     serviceConfig,
   ) {
     const { cacheHeaders: cacheHeaderConfig } = serviceConfig
@@ -557,7 +551,6 @@ class BaseService {
               {
                 requestFetcher: fetch,
                 githubApiProvider,
-                librariesIoApiProvider,
                 metricHelper,
               },
               serviceConfig,

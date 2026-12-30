@@ -1,6 +1,5 @@
 import Joi from 'joi'
-import { getUserAgent } from '../../core/base-service/got-config.js'
-import { BaseJsonService } from '../index.js'
+import BaseEcosystemsService from '../ecosystems/ecosystems-base.js'
 
 const schema = Joi.object()
   .keys({
@@ -17,29 +16,8 @@ const schema = Joi.object()
   })
   .required()
 
-export default class BaseBowerService extends BaseJsonService {
-  constructor(context, config) {
-    super(context, config)
-    this.contactEmail = config.private?.ecosystems_contact_email
-  }
-
+export default class BaseBowerService extends BaseEcosystemsService {
   async fetch({ packageName }) {
-    const options = this.contactEmail
-      ? {
-          headers: {
-            ...this.constructor.headers,
-            'User-Agent': `${getUserAgent()} (mailto:${this.contactEmail})`,
-          },
-        }
-      : undefined
-
-    return this._requestJson({
-      schema,
-      url: `https://packages.ecosyste.ms/api/v1/registries/bower.io/packages/${encodeURIComponent(packageName)}`,
-      options,
-      httpErrors: {
-        404: 'package not found',
-      },
-    })
+    return this.fetchPackage({ registry: 'bower.io', packageName, schema })
   }
 }
