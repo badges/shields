@@ -55,6 +55,18 @@ describe('getDependencyVersion', function () {
       .with.property('prettyMessage', 'dev dependency not found')
   })
 
+  it('treats an omitted develop section as an empty dependency map', function () {
+    expect(() =>
+      getDependencyVersion({
+        kind: 'dev',
+        wantedDependency: 'constructor',
+        lockfileData: { default: packages },
+      }),
+    )
+      .to.throw(InvalidParameter)
+      .with.property('prettyMessage', 'dev dependency not found')
+  })
+
   it('tolerates missing keys', function () {
     expect(
       getDependencyVersion({

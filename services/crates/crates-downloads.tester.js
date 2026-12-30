@@ -34,7 +34,7 @@ t.create('recent downloads (null)')
   .get('/dr/libc.json')
   .intercept(nock =>
     nock('https://crates.io')
-      .get('/api/v1/crates/libc?include=versions,downloads')
+      .get('/api/v1/crates/libc?include=default_version,downloads')
       .reply(200, {
         crate: {
           downloads: 42,

@@ -1,8 +1,9 @@
-FROM node:24-bullseye
+FROM node:24-trixie
 
-RUN apt-get update
-RUN apt-get install -y jq
-RUN apt-get install -y uuid-runtime
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends jq uuid-runtime \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY entrypoint.sh /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]

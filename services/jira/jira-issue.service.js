@@ -62,7 +62,9 @@ export default class JiraIssue extends BaseJsonService {
         'warm-red': 'red',
         'blue-gray': 'blue',
       }
-      color = colorMap[statusColor]
+      if (Object.hasOwn(colorMap, statusColor)) {
+        color = colorMap[statusColor]
+      }
     }
     return {
       label: issueKey,

@@ -63,6 +63,17 @@ describe('PackagistDependencyVersion', function () {
     ).to.be.rejectedWith('version requirement not found')
   })
 
+  it('should ignore inherited dependency names', async function () {
+    await expect(
+      PackagistDependencyVersion.prototype.getDependencyVersion({
+        json: fullPackagistJson,
+        user: 'frodo',
+        repo: 'the-one-package',
+        dependency: 'constructor',
+      }),
+    ).to.be.rejectedWith('version requirement not found')
+  })
+
   it('should return dependency version for the default release', async function () {
     expect(
       await PackagistDependencyVersion.prototype.getDependencyVersion({

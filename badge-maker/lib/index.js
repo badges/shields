@@ -11,18 +11,18 @@ function _validate(format) {
     throw new ValidationError('makeBadge takes an argument of type object')
   }
 
-  if (!('message' in format)) {
+  if (!Object.hasOwn(format, 'message')) {
     throw new ValidationError('Field `message` is required')
   }
 
   const stringFields = ['labelColor', 'color', 'message', 'label', 'logoBase64']
   stringFields.forEach(function (field) {
-    if (field in format && typeof format[field] !== 'string') {
+    if (Object.hasOwn(format, field) && typeof format[field] !== 'string') {
       throw new ValidationError(`Field \`${field}\` must be of type string`)
     }
   })
 
-  if ('links' in format) {
+  if (Object.hasOwn(format, 'links')) {
     if (!Array.isArray(format.links)) {
       throw new ValidationError('Field `links` must be an array of strings')
     } else {
@@ -46,12 +46,15 @@ function _validate(format) {
     'for-the-badge',
     'social',
   ]
-  if ('style' in format && !styleValues.includes(format.style)) {
+  if (Object.hasOwn(format, 'style') && !styleValues.includes(format.style)) {
     throw new ValidationError(
       `Field \`style\` must be one of (${styleValues.toString()})`,
     )
   }
-  if ('idSuffix' in format && !/^[a-zA-Z0-9\-_]*$/.test(format.idSuffix)) {
+  if (
+    Object.hasOwn(format, 'idSuffix') &&
+    !/^[a-zA-Z0-9\-_]*$/.test(format.idSuffix)
+  ) {
     throw new ValidationError(
       'Field `idSuffix` must contain only numbers, letters, -, and _',
     )

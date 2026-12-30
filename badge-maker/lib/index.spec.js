@@ -40,6 +40,14 @@ describe('makeBadge function', function () {
       .and.to.include('data:image/svg+xml;base64,PHN2ZyB4bWxu')
   })
 
+  it('should reject an inherited message', function () {
+    const format = Object.create({ message: 'passed' })
+    expect(() => makeBadge(format)).to.throw(
+      ValidationError,
+      'Field `message` is required',
+    )
+  })
+
   it('should throw a ValidationError with invalid inputs', function () {
     ;[null, undefined, 7, 'foo', 4.25].forEach(x => {
       console.log(x)

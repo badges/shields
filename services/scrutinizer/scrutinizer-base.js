@@ -19,12 +19,11 @@ export default class ScrutinizerBase extends BaseJsonService {
       ? 'branch not found'
       : 'unavailable for default branch'
 
-    const branchInfo = json.applications[branch]
-    if (!branchInfo) {
+    if (!Object.hasOwn(json.applications, branch)) {
       throw new NotFound({ prettyMessage: noBranchInfoMessage })
     }
 
-    return branchInfo
+    return json.applications[branch]
   }
 
   transformBranchInfoMetricValue({ json, branch, metric }) {

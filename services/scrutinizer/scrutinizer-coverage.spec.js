@@ -24,6 +24,15 @@ describe('ScrutinizerCoverage', function () {
   })
 
   context('transform()', function () {
+    it('treats inherited branch names as missing', function () {
+      expect(() =>
+        ScrutinizerCoverage.prototype.transform({
+          branch: 'constructor',
+          json: { applications: {} },
+        }),
+      ).to.throw(NotFound, 'branch not found')
+    })
+
     it('throws NotFound error when there is no coverage data', function () {
       try {
         ScrutinizerCoverage.prototype.transform({

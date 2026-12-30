@@ -26,11 +26,11 @@ const getMessage = messageTypes => {
 }
 
 const getColor = messageTypes => {
-  if ('error' in messageTypes) {
+  if (Object.hasOwn(messageTypes, 'error')) {
     return 'red'
   }
 
-  if ('warning' in messageTypes) {
+  if (Object.hasOwn(messageTypes, 'warning')) {
     return 'yellow'
   }
 

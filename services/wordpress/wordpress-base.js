@@ -78,7 +78,7 @@ export class BaseWordpress extends BaseJsonService {
         searchParams: queryString,
       },
     })
-    if ('error' in json) {
+    if (Object.hasOwn(json, 'error')) {
       throw new NotFound()
     }
     return json

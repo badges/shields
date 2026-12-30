@@ -99,11 +99,10 @@ export default class Copr extends BaseJsonService {
 
   transform({ builds }) {
     const { state } = builds.latest
-    const status = stateStatusMap[state]
-    if (!status) {
+    if (!Object.hasOwn(stateStatusMap, state)) {
       throw new NotFound({ prettyMessage: 'unknown build state' })
     }
-    return { status }
+    return { status: stateStatusMap[state] }
   }
 
   async handle(

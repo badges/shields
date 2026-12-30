@@ -64,11 +64,7 @@ export async function getChangedFilesBetweenTags(
 }
 
 export function findKeyEndingWith(obj, ending) {
-  for (const key in obj) {
-    if (key.endsWith(ending)) {
-      return key
-    }
-  }
+  return Object.keys(obj).find(key => key.endsWith(ending))
 }
 
 /**

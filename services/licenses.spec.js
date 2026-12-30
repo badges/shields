@@ -7,6 +7,8 @@ describe('license helpers', function () {
     forCases([given('MPL-2.0'), given('MPL')]).expect('orange')
     forCases([given('Unlicense'), given('CC0'), given('0BSD')]).expect('7cd958')
     forCases([given('unknown-license'), given(null)]).expect('lightgrey')
+    given('constructor').expect('lightgrey')
+    given(['__proto__', 'MIT']).expect('green')
 
     given(['CC0-1.0', 'MPL-2.0']).expect('7cd958')
     given(['MPL-2.0', 'CC0-1.0']).expect('7cd958')

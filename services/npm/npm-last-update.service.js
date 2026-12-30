@@ -64,13 +64,16 @@ export class NpmLastUpdateWithTag extends NpmBase {
       schema: fullSchema,
     })
 
-    const tagVersion = packageData['dist-tags'][tag]
-
-    if (!tagVersion) {
+    const tags = packageData['dist-tags']
+    if (!Object.hasOwn(tags, tag)) {
       throw new NotFound({ prettyMessage: 'tag not found' })
     }
 
-    return renderDateBadge(packageData.time[tagVersion])
+    const version = tags[tag]
+    if (!Object.hasOwn(packageData.time, version)) {
+      throw new NotFound({ prettyMessage: 'version not found' })
+    }
+    return renderDateBadge(packageData.time[version])
   }
 }
 

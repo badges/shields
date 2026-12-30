@@ -148,7 +148,7 @@ function colorScale(steps, colors, reversed) {
   }
 
   if (typeof colors === 'undefined') {
-    if (steps.length in defaultColors) {
+    if (Object.hasOwn(defaultColors, steps.length)) {
       colors = defaultColors[steps.length]
     } else {
       throw Error(`No default colors for ${steps.length} steps.`)

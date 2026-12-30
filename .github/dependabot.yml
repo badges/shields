@@ -64,6 +64,16 @@ updates:
     open-pull-requests-limit: 99
     rebase-strategy: disabled
 
+  # Docker image dependencies
+  - package-ecosystem: docker
+    directories:
+      - '/'
+      - '/.github/actions/draft-release'
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 99
+    rebase-strategy: disabled
+
     # docusaurus-swizzled-warning package dependencies
   - package-ecosystem: npm
     directory: '/.github/actions/docusaurus-swizzled-warning'

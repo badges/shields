@@ -250,7 +250,7 @@ export default class GithubIssueDetail extends GithubAuthV3Service {
 
   transform({ json, property, issueKind }) {
     const value = propertyMap[property].transform({ json, property })
-    const isPR = 'pull_request' in json || issueKind === 'pulls'
+    const isPR = Object.hasOwn(json, 'pull_request') || issueKind === 'pulls'
     return { value, isPR }
   }
 

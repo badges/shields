@@ -99,7 +99,7 @@ const licenseTypes = {
  *
  * @type {object}
  */
-const licenseToColorMap = {}
+const licenseToColorMap = Object.create(null)
 Object.keys(licenseTypes).forEach(licenseType => {
   const { spdxLicenseIds, aliases, color, priority } = licenseTypes[licenseType]
   spdxLicenseIds.forEach(license => {

@@ -220,7 +220,8 @@ export default class AzureDevOpsBuild extends AzureDevOpsBase {
             httpErrors,
           )
         : value[0].result
-    const status = this.constructor.resultMap[result] || result
+    const { resultMap } = this.constructor
+    const status = Object.hasOwn(resultMap, result) ? resultMap[result] : result
     return renderBuildStatusBadge({ status })
   }
 }

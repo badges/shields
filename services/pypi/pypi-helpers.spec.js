@@ -100,6 +100,10 @@ describe('PyPI helpers', function () {
   })
 
   test(getLicenses, () => {
+    given({ info: { classifiers: ['License :: constructor'] } }).expect([
+      'CONSTRUCTOR',
+    ])
+
     forCases([
       given({
         info: {

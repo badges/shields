@@ -14,6 +14,7 @@ const crateResponseSchema = Joi.object({
   crate: Joi.object({
     downloads: nonNegativeInteger,
     recent_downloads: nonNegativeInteger.allow(null),
+    max_stable_version: Joi.string().allow(null),
     max_version: Joi.string().required(),
   }).required(),
   versions: Joi.array().items(versionSchema).min(1).required(),
@@ -33,6 +34,9 @@ class BaseCratesService extends BaseJsonService {
   /**
    * Fetches data from the crates.io API.
    *
+   * Without a version, `versions` in the response only contains the default version of the crate:
+   * its latest stable version or, if there is none, its latest prerelease.
+   *
    * @param {object} options - The options for the request
    * @param {string} options.crate - The crate name.
    * @param {string} [options.version] - The crate version number (optional).
@@ -41,7 +45,7 @@ class BaseCratesService extends BaseJsonService {
   async fetch({ crate, version }) {
     const url = version
       ? `https://crates.io/api/v1/crates/${crate}/${version}`
-      : `https://crates.io/api/v1/crates/${crate}?include=versions,downloads`
+      : `https://crates.io/api/v1/crates/${crate}?include=default_version,downloads`
     const schema = version ? versionResponseSchema : crateResponseSchema
     return this._requestJson({
       schema,

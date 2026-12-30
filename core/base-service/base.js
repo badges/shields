@@ -120,7 +120,7 @@ class BaseService {
    * @returns {string[]} Array of allowed values for this param
    */
   static getEnum(param) {
-    if (!('pattern' in this.route)) {
+    if (!Object.hasOwn(this.route, 'pattern')) {
       throw new Error('getEnum() requires route to have a .pattern property')
     }
 
@@ -279,7 +279,10 @@ class BaseService {
     const logTrace = (...args) => trace.logTrace('fetch', ...args)
     let logUrl = url
     const logOptions = Object.assign({}, options)
-    if ('searchParams' in options && options.searchParams != null) {
+    if (
+      Object.hasOwn(options, 'searchParams') &&
+      options.searchParams != null
+    ) {
       const params = new URLSearchParams(
         Object.fromEntries(
           Object.entries(options.searchParams).filter(

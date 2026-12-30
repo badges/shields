@@ -115,12 +115,11 @@ class BasePackagistService extends BaseJsonService {
    * @see https://github.com/composer/metadata-minifier/blob/c549d23829536f0d0e984aaabbf02af91f443207/src/MetadataMinifier.php#L16-L46
    */
   static expandPackageVersions(json, packageName) {
-    const versions = json.packages[packageName]
+    const versions = json.packages[packageName] ?? []
     const expanded = []
     let expandedVersion = null
 
-    for (const i in versions) {
-      const versionData = versions[i]
+    for (const versionData of versions) {
       if (!expandedVersion) {
         expandedVersion = { ...versionData }
         expanded.push(expandedVersion)
@@ -128,8 +127,8 @@ class BasePackagistService extends BaseJsonService {
       }
 
       expandedVersion = { ...expandedVersion, ...versionData }
-      for (const key in expandedVersion) {
-        if (expandedVersion[key] === '__unset') {
+      for (const [key, value] of Object.entries(expandedVersion)) {
+        if (value === '__unset') {
           delete expandedVersion[key]
         }
       }

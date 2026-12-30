@@ -121,7 +121,10 @@ class GithubApiProvider {
       try {
         const parsedBody = JSON.parse(res.body)
 
-        if ('message' in parsedBody && !('data' in parsedBody)) {
+        if (
+          Object.hasOwn(parsedBody, 'message') &&
+          !Object.hasOwn(parsedBody, 'data')
+        ) {
           if (parsedBody.message === 'Sorry. Your account was suspended.') {
             this.invalidateToken(token, 'account_suspended')
             return

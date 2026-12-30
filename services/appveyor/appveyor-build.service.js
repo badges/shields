@@ -33,7 +33,7 @@ export default class AppVeyorBuild extends AppVeyorBase {
 
   async handle({ user, repo, branch }) {
     const data = await this.fetch({ user, repo, branch })
-    if (!('build' in data)) {
+    if (!Object.hasOwn(data, 'build')) {
       // this project exists but no builds have been run on it yet
       return this.constructor.render({ status: 'no builds found' })
     }
