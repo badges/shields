@@ -224,12 +224,12 @@ const isMetricFileSize = withRegex(
   /^[0-9]*[.]?[0-9]+\s(B|kB|KB|MB|GB|TB|PB|EB|ZB|YB)$/,
 )
 /**
- * Validates an IEC (binary) file size, e.g. `1 B`, `12.5 KiB`, or `2 MiB`.
+ * Validates an IEC (binary) file size, e.g. `1 B`, `12.5 KiB`, `1,020.1 KiB`, or `2 MiB`.
  *
  * @type {Joi.StringSchema}
  */
 const isIecFileSize = withRegex(
-  /^[0-9]*[.]?[0-9]+\s(B|KiB|MiB|GiB|TiB|PiB|EiB|ZiB|YiB)$/,
+  /^(1,)?[0-9]*[.]?[0-9]+\s(B|KiB|MiB|GiB|TiB|PiB|EiB|ZiB|YiB)$/,
 )
 
 /**
