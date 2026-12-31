@@ -35,6 +35,7 @@ const followersSchema = Joi.object({
   .required()
 
 const activityJsonType = 'application/activity+json'
+const profilePageRelSuffix = 'webfinger.net/rel/profile-page'
 
 export default class ActivityPub extends BaseJsonService {
   static category = 'social'
@@ -61,12 +62,13 @@ export default class ActivityPub extends BaseJsonService {
 
   static defaultBadgeData = { label: 'Followers', namedLogo: 'activitypub' }
 
-  static render({ webfinger, followers }) {
+  static render({ webfinger, followers, url }) {
     return {
       label: `Follow ${webfinger}`,
       message: metric(followers),
       style: 'social',
       color: 'gray',
+      link: [url],
     }
   }
 
@@ -102,35 +104,61 @@ export default class ActivityPub extends BaseJsonService {
       })
     }
 
-    return actorLink.href
+    // Link the badge to the human-friendly profile page when present,
+    // otherwise to the actor document URL.
+    const profileLink = data.links.find(
+      link =>
+        link.rel?.endsWith(profilePageRelSuffix) &&
+        link.href &&
+        link.type !== activityJsonType,
+    )
+
+    return {
+      actorUrl: actorLink.href,
+      profileUrl: profileLink?.href ?? actorLink.href,
+    }
   }
 
-  async actorFetch({ webfinger }) {
-    const actorId = await this.webfingerLookup({ webfinger })
+  async fetchFollowersUrl({ actorId }) {
+    try {
+      const data = await this._requestJson({
+        url: actorId,
+        schema: actorSchema,
+        options: {
+          headers: { Accept: activityJsonType },
+        },
+        httpErrors: {
+          404: 'account not found',
+        },
+      })
 
-    const data = await this._requestJson({
-      url: actorId,
-      schema: actorSchema,
-      options: {
-        headers: { Accept: activityJsonType },
-      },
-      httpErrors: {
-        404: 'account not found',
-      },
-    })
-
-    return data.followers
+      return data.followers
+    } catch (error) {
+      // Some servers (e.g. mastodon.social) require signed requests for
+      // the actor document but still serve the followers collection.
+      // Fall back to the standard collection location.
+      if (
+        error.name === 'InvalidResponse' &&
+        error.response?.statusCode === 401
+      ) {
+        return `${actorId.replace(/\/$/, '')}/followers`
+      }
+      throw error
+    }
   }
 
-  async followersCount({ followers }) {
+  async fetchFollowersCount({ actorUrl }) {
+    const followersUrl = await this.fetchFollowersUrl({ actorId: actorUrl })
+
     const data = await this._requestJson({
-      url: followers,
+      url: followersUrl,
       schema: followersSchema,
       options: {
         headers: { Accept: activityJsonType },
       },
       httpErrors: {
         404: 'followers not found',
+        401: 'followers inaccessible',
       },
     })
 
@@ -138,8 +166,9 @@ export default class ActivityPub extends BaseJsonService {
   }
 
   async handle({ webfinger }) {
-    const followersUrl = await this.actorFetch({ webfinger })
-    const followers = await this.followersCount({ followers: followersUrl })
-    return this.constructor.render({ webfinger, followers })
+    const { actorUrl, profileUrl } = await this.webfingerLookup({ webfinger })
+    const followers = await this.fetchFollowersCount({ actorUrl })
+
+    return this.constructor.render({ webfinger, followers, url: profileUrl })
   }
 }
