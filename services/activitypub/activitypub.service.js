@@ -65,7 +65,8 @@ export default class ActivityPub extends BaseJsonService {
   static render({ webfinger, followers, url }) {
     return {
       label: `Follow ${webfinger}`,
-      message: metric(followers),
+      // Empty when the count is unavailable, rendering a count-less badge.
+      message: followers === '' ? '' : metric(followers),
       style: 'social',
       color: 'gray',
       link: [url],
@@ -167,7 +168,15 @@ export default class ActivityPub extends BaseJsonService {
 
   async handle({ webfinger }) {
     const { actorUrl, profileUrl } = await this.webfingerLookup({ webfinger })
-    const followers = await this.fetchFollowersCount({ actorUrl })
+
+    let followers
+    try {
+      followers = await this.fetchFollowersCount({ actorUrl })
+    } catch (error) {
+      // The account is valid but the count could not be fetched, e.g. the
+      // server blocks collection requests. Render without the count.
+      followers = ''
+    }
 
     return this.constructor.render({ webfinger, followers, url: profileUrl })
   }

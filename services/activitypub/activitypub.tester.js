@@ -44,6 +44,15 @@ const interceptDefaultResponse = nock =>
     .matchHeader('accept', 'application/activity+json')
     .reply(200, followersResponse)
 
+// The badge when the account is valid but the count can not be fetched:
+// the count portion is hidden and only the Follow label remains.
+const followOnlyBadge = {
+  label: 'Follow alice@example.social',
+  message: '',
+  color: 'grey',
+  link: ['https://example.social/@alice'],
+}
+
 t.create('followers count')
   .get('/alice@example.social.json')
   .intercept(interceptDefaultResponse)
@@ -88,11 +97,7 @@ t.create('unknown account (actor 404)')
       .get('/users/alice')
       .reply(404),
   )
-  .expectBadge({
-    label: 'Followers',
-    message: 'account not found',
-    color: 'red',
-  })
+  .expectBadge(followOnlyBadge)
 
 t.create('followers collection not found')
   .get('/alice@example.social.json')
@@ -108,11 +113,7 @@ t.create('followers collection not found')
       .matchHeader('accept', 'application/activity+json')
       .reply(404),
   )
-  .expectBadge({
-    label: 'Followers',
-    message: 'followers not found',
-    color: 'red',
-  })
+  .expectBadge(followOnlyBadge)
 
 t.create('webfinger response without activitypub actor link')
   .get('/alice@example.social.json')
@@ -206,11 +207,7 @@ t.create('signed request required and followers collection unavailable')
       .matchHeader('accept', 'application/activity+json')
       .reply(401, { error: 'Request not signed' }),
   )
-  .expectBadge({
-    label: 'Followers',
-    message: 'followers inaccessible',
-    color: 'lightgrey',
-  })
+  .expectBadge(followOnlyBadge)
 
 t.create('actor without followers collection url')
   .get('/alice@example.social.json')
@@ -223,11 +220,7 @@ t.create('actor without followers collection url')
       .matchHeader('accept', 'application/activity+json')
       .reply(200, { '@context': 'https://www.w3.org/ns/activitystreams' }),
   )
-  .expectBadge({
-    label: 'Followers',
-    message: 'invalid response data',
-    color: 'lightgrey',
-  })
+  .expectBadge(followOnlyBadge)
 
 t.create('followers collection without totalItems')
   .get('/alice@example.social.json')
@@ -247,11 +240,7 @@ t.create('followers collection without totalItems')
         type: 'OrderedCollection',
       }),
   )
-  .expectBadge({
-    label: 'Followers',
-    message: 'invalid response data',
-    color: 'lightgrey',
-  })
+  .expectBadge(followOnlyBadge)
 
 t.create('invalid account (no domain)').get('/alice.json').expectBadge({
   label: 'Followers',
